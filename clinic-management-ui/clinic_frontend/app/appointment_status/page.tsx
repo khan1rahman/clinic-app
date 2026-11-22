@@ -13,6 +13,7 @@ import {
   UserCheck,
   XCircle
 } from "lucide-react";
+import { notifyAction } from "../components/action-toast";
 
 type AppointmentStatus =
   | "Scheduled"
@@ -307,6 +308,10 @@ export default function AppointmentStatusPage() {
             ? updated
             : item
         )
+      );
+      notifyAction(
+        newStatus === "Cancelled" ? "Appointment cancelled" : "Appointment updated",
+        `${appointment.patient_name || `Patient #${appointment.patient_id}`} is now ${newStatus.toLowerCase()}.`
       );
     } catch (err) {
       setError(

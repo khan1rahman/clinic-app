@@ -8,6 +8,37 @@ import type {
   Treatment
 } from "./types";
 
+export type Medicine = {
+  medicine_id: number;
+  medicine_name: string;
+  generic_name: string | null;
+  form: string | null;
+  strength: string | null;
+  manufacturer: string | null;
+  is_active: number;
+  notes: string | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+};
+
+export type MedicinePayload = {
+  medicine_name: string;
+  generic_name?: string | null;
+  form?: string | null;
+  strength?: string | null;
+  manufacturer?: string | null;
+  is_active?: number;
+  notes?: string | null;
+};
+
+export type DoctorPayload = {
+  doctor_name: string;
+  specialization?: string | null;
+  mobile_no?: string | null;
+  email?: string | null;
+  is_active?: number;
+};
+
 
 export type VisitClinicalHistory = {
   visit_id: number;
@@ -132,6 +163,23 @@ export const api = {
   getDoctors: () =>
     request<Doctor[]>("/doctors"),
 
+  createDoctor: (payload: Omit<DoctorPayload, "is_active">) =>
+    request<Doctor>("/doctors", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    }),
+
+  updateDoctor: (doctorId: number, payload: Partial<DoctorPayload>) =>
+    request<Doctor>(`/doctors/${doctorId}`, {
+      method: "PUT",
+      body: JSON.stringify(payload)
+    }),
+
+  deactivateDoctor: (doctorId: number) =>
+    request<{ message: string; doctor: Doctor }>(`/doctors/${doctorId}`, {
+      method: "DELETE"
+    }),
+
   // -----------------------------
   // TREATMENTS
   // -----------------------------
@@ -144,6 +192,41 @@ export const api = {
 
   getTreatments: () =>
     request<Treatment[]>("/treatments"),
+
+  // -----------------------------
+  // MEDICINES
+  // -----------------------------
+
+  getMedicines: () =>
+    request<Medicine[]>("/medicines"),
+
+  createMedicine: (payload: MedicinePayload) =>
+    request<Medicine>("/medicines", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    }),
+
+  updateMedicine: (medicineId: number, payload: Partial<MedicinePayload>) =>
+    request<Medicine>(`/medicines/${medicineId}`, {
+      method: "PUT",
+      body: JSON.stringify(payload)
+    }),
+
+  deactivateMedicine: (medicineId: number) =>
+    request<{ message: string; medicine_id: number }>(`/medicines/${medicineId}`, {
+      method: "DELETE"
+    }),
+
+  activateMedicine: (medicineId: number) =>
+    request<Medicine>(`/medicines/${medicineId}`, {
+      method: "PUT",
+      body: JSON.stringify({ is_active: 1 })
+    }),
+
+  deleteMedicine: (medicineId: number) =>
+    request<{ message: string; medicine_id: number }>(`/medicines/${medicineId}/permanent`, {
+      method: "DELETE"
+    }),
 
   // -----------------------------
   // APPOINTMENTS

@@ -11,6 +11,7 @@ import {
   FileText,
   LayoutDashboard,
   Menu,
+  Pill,
   Plus,
   Search,
   Settings2,
@@ -21,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { api } from "../lib/api";
+import { notifyAction } from "./components/action-toast";
 import type {
   Appointment,
   Category,
@@ -103,7 +105,7 @@ export default function Home() {
     category_id: "",
     subcategory_id: "",
     treatment_id: "",
-    doctor_id: "3",
+    doctor_id: "",
     notes: ""
   });
 
@@ -194,7 +196,7 @@ function resetForm() {
     category_id: "",
     subcategory_id: "",
     treatment_id: "",
-    doctor_id: "3",
+    doctor_id: String(doctors.find((doctor) => doctor.is_active === 1)?.doctor_id ?? ""),
     notes: ""
   });
 
@@ -259,6 +261,7 @@ async function createNewPatient() {
 
     setPatientSearch(created.name);
     setPatientCreated(true);
+    notifyAction("Patient created", `${created.name} was added to the patient list.`);
   } catch (error) {
     setApiError(
       error instanceof Error
@@ -288,7 +291,7 @@ async function createNewPatient() {
     try {
       setApiError("");
 
-      await api.createAppointment({
+      const created = await api.createAppointment({
         appointment_timestamp: `${form.appointment_timestamp}:00`,
         patient_id: Number(form.patient_id),
         visit_type: form.visit_type,
@@ -307,6 +310,7 @@ async function createNewPatient() {
       setDrawerOpen(false);
       resetForm();
       await loadData();
+      notifyAction("Appointment scheduled", `Appointment #${created.appointment_id} was added to the schedule.`);
     } catch (error) {
       setApiError(
         error instanceof Error ? error.message : "Unable to create appointment"
@@ -321,6 +325,7 @@ async function createNewPatient() {
     try {
       await api.updateAppointment(appointment.appointment_id, { status });
       await loadData();
+      notifyAction("Appointment status updated", `${patientName(appointment)} is now ${status}.`);
     } catch (error) {
       setApiError(error instanceof Error ? error.message : "Unable to update appointment");
     }
@@ -332,6 +337,10 @@ async function createNewPatient() {
         treated: appointment.treated ? 0 : 1
       });
       await loadData();
+      notifyAction(
+        "Treatment status updated",
+        `${patientName(appointment)} marked ${appointment.treated ? "not treated" : "treated"}.`
+      );
     } catch (error) {
       setApiError(error instanceof Error ? error.message : "Unable to update appointment");
     }
@@ -418,10 +427,13 @@ async function createNewPatient() {
           >
             <FileText size={17} /> Prescriptions
           </a>
+          <a className="nav-item" href="/medicines">
+            <Pill size={17} /> Medicine Library
+          </a>
 
           <div className="nav-section">ADMINISTRATION</div>
-          <a className="nav-item">
-            <Settings2 size={17} /> Doctors & Catalogue
+          <a className="nav-item" href="/doctors">
+            <Settings2 size={17} /> Doctors Catalog
           </a>
         </nav>
 
@@ -639,8 +651,9 @@ async function createNewPatient() {
             />
             <ModuleCard
               icon={<Settings2 />}
-              title="Administration"
-              text="Doctors & catalogue"
+              title="Doctors Catalog"
+              text="Manage doctors and availability"
+              href="/doctors"
             />
           </section>
         </section>
@@ -1001,9 +1014,9 @@ async function createNewPatient() {
                       }))
                     }
                   >
-                    <option value={3}>Dr. Adnan</option>
+                    <option value="">Select doctor</option>
                     {doctors
-                      .filter((doctor) => doctor.is_active)
+                      .filter((doctor) => doctor.is_active === 1)
                       .map((doctor) => (
                         <option
                           key={doctor.doctor_id}

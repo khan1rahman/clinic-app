@@ -11,6 +11,7 @@ import {
   FileText,
   LayoutDashboard,
   Menu,
+  Pill,
   RefreshCw,
   Search,
   Settings2,
@@ -19,6 +20,7 @@ import {
   Users,
   X
 } from "lucide-react";
+import { notifyAction } from "../components/action-toast";
 
 type Patient = {
   patient_id: number;
@@ -497,6 +499,10 @@ async function saveHabits() {
 
     setEditingHabitId(savedHabit?.habit_id ?? null);
     setMessage("Patient habits saved successfully.");
+    notifyAction(
+      editingHabitId !== null ? "Patient habits updated" : "Patient habits saved",
+      `Habits for ${patients.find((patient) => patient.patient_id === patientId)?.name || "the selected patient"} were saved.`
+    );
   } catch (error) {
     setApiError(
       error instanceof Error
@@ -669,8 +675,11 @@ const patientAppointment =
         )[0]
     : undefined);
 
-const appointmentDoctor = patientAppointment?.doctor_id
-  ? String(patientAppointment.doctor_id)
+const appointmentDoctorId = patientAppointment?.doctor_id;
+const appointmentDoctor = appointmentDoctorId && activeDoctors.some(
+  (doctor) => doctor.doctor_id === appointmentDoctorId
+)
+  ? String(appointmentDoctorId)
   : "";
 
     const patientVisits = patientId
@@ -1041,6 +1050,10 @@ const hasMeasurements = Object.values(measurementPayload).some(
 
 await loadData();
 setEditingVisitId(savedVisitId);
+      notifyAction(
+        editingVisitId ? "Consultation updated" : "Consultation created",
+        `Consultation for ${patients.find((patient) => patient.patient_id === Number(form.patient_id))?.name || "the selected patient"} was saved.`
+      );
     } catch (error) {
       setApiError(error instanceof Error ? error.message : "Unable to save consultation");
     } finally {
@@ -1081,10 +1094,13 @@ setEditingVisitId(savedVisitId);
 	<a className="nav-item" href="/prescriptions">
  	 <FileText size={17} /> Prescriptions
 	</a>
+          <a className="nav-item" href="/medicines">
+            <Pill size={17} /> Medicine Library
+          </a>
 
           <div className="nav-section">ADMINISTRATION</div>
-          <a className="nav-item">
-            <Settings2 size={17} /> Doctors & Catalogue
+          <a className="nav-item" href="/doctors">
+            <Settings2 size={17} /> Doctors Catalog
           </a>
         </nav>
 
@@ -1355,9 +1371,13 @@ setMeasurementForm({
   setForm((current) => ({
     ...current,
     patient_id: event.target.value,
-    doctor_id: patientAppointment?.doctor_id
+    doctor_id: patientAppointment?.doctor_id && activeDoctors.some(
+      (doctor) => doctor.doctor_id === patientAppointment.doctor_id
+    )
       ? String(patientAppointment.doctor_id)
-      : current.doctor_id
+      : activeDoctors.some((doctor) => String(doctor.doctor_id) === current.doctor_id)
+        ? current.doctor_id
+        : ""
   }));
 }}
                     >
@@ -1381,6 +1401,13 @@ setMeasurementForm({
                       }
                     >
                       <option value="">Select doctor</option>
+                      {form.doctor_id && !activeDoctors.some(
+                        (doctor) => String(doctor.doctor_id) === form.doctor_id
+                      ) && (
+                        <option value={form.doctor_id}>
+                          {doctors.find((doctor) => String(doctor.doctor_id) === form.doctor_id)?.doctor_name || "Previously assigned doctor"} · inactive
+                        </option>
+                      )}
                       {activeDoctors.map((doctor) => (
                         <option key={doctor.doctor_id} value={doctor.doctor_id}>
                           {doctor.doctor_name}

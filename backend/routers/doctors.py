@@ -165,6 +165,7 @@ def update_doctor(
             "specialization",
             "mobile_no",
             "email",
+            "is_active",
         }
 
         fields = []

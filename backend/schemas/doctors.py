@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class DoctorCreate(BaseModel):
@@ -17,3 +17,4 @@ class DoctorUpdate(BaseModel):
     specialization: str | None = None
     mobile_no: str | None = None
     email: str | None = None
+    is_active: int | None = Field(default=None, ge=0, le=1)

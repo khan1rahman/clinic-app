@@ -7,12 +7,14 @@ import {
   CheckCircle2,
   Edit3,
   LayoutDashboard,
+  Pill,
   Plus,
   RefreshCw,
   Search,
   Trash2,
   X
 } from "lucide-react";
+import { notifyAction } from "../components/action-toast";
 
 type Category = {
   category_id: number;
@@ -349,6 +351,7 @@ export default function TreatmentsPage() {
       }
 
       setSuccess(`${editModeLabel(editMode)} updated successfully.`);
+      notifyAction(`${editModeLabel(editMode)} updated`, `${name.trim()} was saved to the catalogue.`);
       await loadData();
       selectEditRecord(editMode, editId);
     } catch (err) {
@@ -409,6 +412,7 @@ export default function TreatmentsPage() {
       }
 
       setSuccess(`${editModeLabel(addMode)} added successfully.`);
+      notifyAction(`${editModeLabel(addMode)} added`, `${addName.trim()} was added to the catalogue.`);
       clearAddForm();
       setShowAddForm(false);
       await loadData();
@@ -440,6 +444,7 @@ export default function TreatmentsPage() {
       await request(endpoint, { method: "DELETE" });
 
       setSuccess(`${label} removed from the active catalogue.`);
+      notifyAction(`${label} deactivated`, `${label} was removed from the active catalogue.`);
       clearEditForm();
       await loadData();
     } catch (err) {
@@ -495,14 +500,18 @@ export default function TreatmentsPage() {
             <Activity size={17} /> Treatments
           </a>
 
-          <a className="nav-item">
+          <a className="nav-item" href="/prescriptions">
             <Activity size={17} /> Prescriptions
+          </a>
+
+          <a className="nav-item" href="/medicines">
+            <Pill size={17} /> Medicine Library
           </a>
 
           <div className="nav-section">ADMINISTRATION</div>
 
-          <a className="nav-item">
-            <Activity size={17} /> Doctors & Catalogue
+          <a className="nav-item" href="/doctors">
+            <Activity size={17} /> Doctors Catalog
           </a>
         </nav>
 

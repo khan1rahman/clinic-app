@@ -4,13 +4,16 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
   FileText,
+  Pill,
   Plus,
   Printer,
   RefreshCw,
   Search,
+  Stethoscope,
   Trash2,
   X
 } from "lucide-react";
+import { notifyAction } from "../components/action-toast";
 
 type Patient = {
   patient_id: number;
@@ -641,6 +644,10 @@ export default function PrescriptionsPage() {
       setSuccess(
         `Prescription #${prescription.prescription_id} saved successfully.`
       );
+      notifyAction(
+        "Prescription saved",
+        `Prescription #${prescription.prescription_id} for ${selectedPatient?.name || "the selected patient"} was saved.`
+      );
 
       await loadData();
 
@@ -727,6 +734,16 @@ export default function PrescriptionsPage() {
           >
             <FileText size={17} />
             Prescriptions
+          </a>
+
+          <a className="nav-item" href="/medicines">
+            <Pill size={17} />
+            Medicine Library
+          </a>
+          <div className="nav-section">ADMINISTRATION</div>
+          <a className="nav-item" href="/doctors">
+            <Stethoscope size={17} />
+            Doctors Catalog
           </a>
         </nav>
 
@@ -966,7 +983,10 @@ export default function PrescriptionsPage() {
                     </h3>
                   </div>
 
-
+                  <a className="secondary-button" href="/medicines">
+                    <Pill size={15} />
+                    Manage Library
+                  </a>
                 </div>
 
                 <div className="medicine-list">

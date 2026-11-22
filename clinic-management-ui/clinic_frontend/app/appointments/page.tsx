@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { api } from "../../lib/api";
+import { notifyAction } from "../components/action-toast";
 import type {
   Appointment,
   Patient,
@@ -274,6 +275,7 @@ async function saveAppointmentUpdate(appointment: Appointment) {
 
     setEditingAppointmentId(null);
     await loadAppointments();
+    notifyAction("Appointment updated", `Appointment #${appointment.appointment_id} was saved.`);
   } catch (err) {
     setError(
       err instanceof Error ? err.message : "Unable to update appointment"
@@ -293,6 +295,7 @@ async function cancelAppointment(appointment: Appointment) {
   try {
     setError("");
     await api.cancelAppointment(appointment.appointment_id);
+    notifyAction("Appointment cancelled", `Appointment #${appointment.appointment_id} for ${getPatientName(appointment)} was cancelled.`);
 
     if (selectedAppointment?.appointment_id === appointment.appointment_id) {
       setSelectedAppointment(null);

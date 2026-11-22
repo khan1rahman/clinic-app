@@ -167,6 +167,7 @@ def update_medicine(
             "form",
             "strength",
             "manufacturer",
+            "is_active",
             "notes",
         }
 
@@ -261,5 +262,35 @@ def delete_medicine(medicine_id: int):
             "medicine_id": medicine_id,
         }
 
+    finally:
+        connection.close()
+
+
+@router.delete("/{medicine_id}/permanent")
+def permanently_delete_medicine(medicine_id: int):
+    connection = get_db()
+
+    try:
+        existing = connection.execute(
+            "SELECT medicine_id FROM medicines WHERE medicine_id = ?",
+            (medicine_id,),
+        ).fetchone()
+
+        if existing is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Medicine not found",
+            )
+
+        connection.execute(
+            "DELETE FROM medicines WHERE medicine_id = ?",
+            (medicine_id,),
+        )
+        connection.commit()
+
+        return {
+            "message": "Medicine permanently deleted",
+            "medicine_id": medicine_id,
+        }
     finally:
         connection.close()

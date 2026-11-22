@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class MedicineCreate(BaseModel):
@@ -20,4 +20,5 @@ class MedicineUpdate(BaseModel):
     form: str | None = None
     strength: str | None = None
     manufacturer: str | None = None
+    is_active: int | None = Field(default=None, ge=0, le=1)
     notes: str | None = None

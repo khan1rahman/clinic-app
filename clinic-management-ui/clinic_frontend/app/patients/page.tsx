@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { api, type VisitRecord } from "../../lib/api";
+import { notifyAction } from "../components/action-toast";
 
 import type {
   Appointment,
@@ -425,6 +426,7 @@ export default function PatientsPage() {
       ));
       setSelectedPatient(updated);
       setShowEditPatient(false);
+      notifyAction("Patient updated", `${updated.name}'s details were saved.`);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unable to update patient."
@@ -446,6 +448,7 @@ export default function PatientsPage() {
       setDeletingPatient(true);
       setError("");
       await api.deletePatient(selectedPatient.patient_id);
+      notifyAction("Patient deleted", `${selectedPatient.name} was removed from the patient list.`);
       setPatients((current) => current.filter((patient) =>
         patient.patient_id !== selectedPatient.patient_id
       ));
@@ -540,6 +543,7 @@ export default function PatientsPage() {
       closeNewPatient();
 
       openPatient(created);
+      notifyAction("Patient created", `${created.name} was added to the patient list.`);
 
     } catch (err) {
 
