@@ -2827,7 +2827,7 @@ export default function PrescriptionsPage() {
 
         .print-rx-symbol {
           margin-top: 20px;
-          font-family: Georgia, serif;
+          font-family: var(--font-cormorant), serif;
           font-size: 27px;
           font-weight: 700;
           font-style: italic;
@@ -2977,7 +2977,7 @@ export default function PrescriptionsPage() {
             box-sizing: border-box !important;
             background: #ffffff !important;
             color: #111111 !important;
-            font-family: Arial, Helvetica, sans-serif !important;
+            font-family: var(--font-manrope), sans-serif !important;
           }
 
           .print-prescription,

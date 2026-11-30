@@ -1,31 +1,36 @@
 :root {
-  --bg: #F7F4F0;
+  --warm-ivory: #F7F1E9;
+  --rose-brown: #855D58;
+  --champagne: #D8B98D;
+  --champagne-rgb: 216, 185, 141;
+  --bg: var(--warm-ivory);
   --surface-1: #FFFFFF;
-  --surface-2: #F5F1EC;
-  --surface-3: #ECE6DF;
-  --line: #DED6CD;
-  --line-active: #BEB4AA;
-  --text: #2E2A27;
-  --muted: #6F6862;
-  --dim: #958C84;
-  --gold: #B89B72;
+  --surface-2: #FBF7F2;
+  --surface-3: #F0E8DF;
+  --line: #E7DAD2;
+  --line-active: #BD9A90;
+  --text: #5C403D;
+  --muted: #6D5551;
+  --dim: #785F5B;
+  --gold: var(--champagne);
+  --champagne-hover: #C6A779;
   --gold-dark: #F3EADF;
   --green: #4F8068;
-  --amber: #B7833D;
-  --cyan: #5D8290;
-  --red: #B45F5F;
+  --amber: #8C693E;
+  --cyan: #765C59;
+  --red: #9C5F59;
   --surface-glass: rgba(255, 255, 255, 0.84);
   --surface-glass-strong: rgba(255, 255, 255, 0.94);
-  --line-glass: rgba(190, 180, 170, 0.62);
-  --gold-highlight: rgba(184, 155, 114, 0.18);
-  --shadow-soft: 0 8px 24px rgba(74, 52, 38, 0.055);
-  --shadow-raised: 0 14px 32px rgba(74, 52, 38, 0.10);
+  --line-glass: rgba(133, 93, 88, 0.20);
+  --gold-highlight: rgba(var(--champagne-rgb), 0.22);
+  --shadow-soft: 0 8px 24px rgba(74, 49, 47, 0.07);
+  --shadow-raised: 0 14px 32px rgba(74, 49, 47, 0.13);
   --radius-card: 12px;
   --radius-control: 8px;
   --motion-fast: 180ms;
   --motion-standard: 240ms;
-  --focus-ring: 0 0 0 3px rgba(184, 155, 114, 0.24);
-  --gold-soft: #F5EEE4;
+  --focus-ring: 0 0 0 3px rgba(var(--champagne-rgb), 0.38);
+  --gold-soft: #F4EBDD;
   --green-soft: #EAF3ED;
   --amber-soft: #F8F0E3;
   --cyan-soft: #EAF1F3;
@@ -42,7 +47,7 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: Geist, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-manrope), sans-serif;
 }
 
 body {
@@ -100,7 +105,7 @@ button:disabled {
   border: 1px solid #B7A58D;
   color: var(--gold);
   border-radius: 7px;
-  font-family: Georgia, serif;
+  font-family: var(--font-cormorant), serif;
   font-size: 18px;
 }
 
@@ -115,7 +120,7 @@ button:disabled {
   display: block;
   margin-top: 4px;
   color: var(--dim);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 8px;
   letter-spacing: 0.08em;
 }
@@ -127,7 +132,7 @@ button:disabled {
 .nav-section {
   margin: 14px 8px 8px;
   color: var(--dim);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
   letter-spacing: 0.14em;
 }
@@ -146,7 +151,7 @@ button:disabled {
 
 .nav-item.active {
   background: var(--gold);
-  color: #3A3026;
+  color: var(--text);
 }
 
 .nav-item:hover:not(.active) {
@@ -159,7 +164,7 @@ button:disabled {
   padding: 15px;
   border-top: 1px solid var(--line);
   color: var(--green);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 10px;
 }
 
@@ -226,7 +231,7 @@ button:disabled {
   border: 1px solid var(--line-active);
   padding: 2px 6px;
   border-radius: 4px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
 }
 
@@ -239,7 +244,7 @@ button:disabled {
 
 .connection {
   color: var(--green);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
   letter-spacing: 0.05em;
 }
@@ -280,7 +285,7 @@ button:disabled {
 
 .eyebrow {
   color: var(--dim);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -294,8 +299,9 @@ p {
 
 h1 {
   margin-top: 5px;
+  font-family: var(--font-cormorant), serif;
   font-size: clamp(25px, 3vw, 34px);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 
@@ -319,12 +325,12 @@ h1 {
 
 .primary-button {
   background: var(--gold);
-  color: #3A3026;
+  color: var(--text);
   font-weight: 500;
 }
 
 .primary-button:hover {
-  background: #A88A63;
+  background: var(--champagne-hover);
 }
 
 .secondary-button {
@@ -386,7 +392,7 @@ h1 {
 .stat-card strong {
   display: block;
   margin-top: 8px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 34px;
   line-height: 1;
   font-weight: 400;
@@ -396,7 +402,7 @@ h1 {
   display: block;
   margin-top: 7px;
   color: var(--dim);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
   letter-spacing: 0.08em;
 }
@@ -450,7 +456,7 @@ h1 {
   grid-template-columns: 62px 75px minmax(150px, 1.2fr) minmax(190px, 1.7fr) minmax(130px, 1fr) 130px auto;
   align-items: center;
   gap: 12px;
-  border-bottom: 1px solid #F5F1EC;
+  border-bottom: 1px solid var(--surface-2);
 }
 
 .queue-row:hover {
@@ -461,7 +467,7 @@ h1 {
 .queue-time,
 .mono-chip,
 .status {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
 }
 
 .queue-number {
@@ -491,7 +497,7 @@ h1 {
   display: inline-block;
   color: var(--gold);
   background: var(--gold-dark);
-  border: 1px solid rgba(184, 155, 114, 0.25);
+  border: 1px solid rgba(var(--champagne-rgb), 0.36);
   border-radius: 4px;
   padding: 3px 6px;
   font-size: 9px;
@@ -700,7 +706,7 @@ h1 {
 
 .form-section > label {
   color: var(--muted);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1093,7 +1099,7 @@ h1 {
 
 .appointment-tabs button.active {
   background: var(--gold);
-  color: #3A3026;
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -1212,7 +1218,7 @@ h1 {
   padding: 0 18px;
   border-bottom: 1px solid var(--line);
   color: var(--dim);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -1299,7 +1305,7 @@ h1 {
   border-radius: 4px;
   background: #F0ECE7;
   color: var(--muted);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
 }
 
@@ -1323,7 +1329,7 @@ h1 {
   gap: 6px;
   padding: 5px 8px;
   border-radius: 4px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-manrope), sans-serif;
   font-size: 9px;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1338,7 +1344,7 @@ h1 {
 
 .status.scheduled {
   color: var(--gold);
-  background: rgba(184, 155, 114, 0.12);
+  background: rgba(var(--champagne-rgb), 0.18);
 }
 
 .status.waiting {
@@ -1527,24 +1533,6 @@ h1 {
    IMPORTANT: Existing layout, card dimensions, sidebar width,
    spacing and component structure are preserved.
    ========================================================= */
-
-:root {
-  --bg: #F7F4F0;
-  --surface-1: #FFFFFF;
-  --surface-2: #F5F1EC;
-  --surface-3: #ECE6DF;
-  --line: #DED6CD;
-  --line-active: #BEB4AA;
-  --text: #4A3426;
-  --muted: #6F5B4D;
-  --dim: #8A7565;
-  --gold: #B89B72;
-  --gold-dark: #F3EADF;
-  --green: #4F8068;
-  --amber: #B7833D;
-  --cyan: #5D8290;
-  --red: #B45F5F;
-}
 
 html,
 body,
@@ -1761,7 +1749,7 @@ label {
   border: 1px solid #C9BEB3 !important;
   border-radius: 6px !important;
   background: #FFFFFF !important;
-  color: #4A3426 !important;
+  color: var(--text) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   line-height: 1 !important;
@@ -1770,9 +1758,9 @@ label {
 }
 
 .appointments-page .appointment-header-actions .appointment-update-button:hover {
-  background: #F5F1EC !important;
+  background: var(--surface-2) !important;
   border-color: #AA9B8D !important;
-  color: #4A3426 !important;
+  color: var(--text) !important;
   text-decoration: none !important;
 }
 
@@ -1787,10 +1775,10 @@ label {
   justify-content: center !important;
   gap: 8px !important;
   padding: 0 15px !important;
-  border: 1px solid #A98A61 !important;
+  border: 1px solid var(--champagne-hover) !important;
   border-radius: 6px !important;
-  background: #B89B72 !important;
-  color: #3A3026 !important;
+  background: var(--gold) !important;
+  color: var(--text) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   line-height: 1 !important;
@@ -1799,9 +1787,9 @@ label {
 }
 
 .appointments-page .appointment-header-actions .appointment-new-button:hover {
-  background: #A88A63 !important;
-  border-color: #987A56 !important;
-  color: #3A3026 !important;
+  background: var(--champagne-hover) !important;
+  border-color: var(--rose-brown) !important;
+  color: var(--text) !important;
 }
 
 .appointments-page .appointment-header-actions .appointment-new-button svg {
@@ -1916,7 +1904,7 @@ select option {
    --------------------------------------------------------- */
 
 .primary-button {
-  color: #3A3026;
+  color: var(--text);
   font-weight: 700;
 }
 
@@ -2010,7 +1998,7 @@ select option {
   border: 1px solid #C9BEB3;
   border-radius: 6px;
   background: #FFFFFF;
-  color: #4A3426;
+  color: var(--text);
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -2095,7 +2083,7 @@ a {
 
 .module-card:hover,
 .stat-card:hover {
-  border-color: rgba(184, 155, 114, 0.78);
+  border-color: rgba(var(--champagne-rgb), 0.9);
   box-shadow: var(--shadow-raised);
   transform: translateY(-2px);
 }
@@ -2460,7 +2448,7 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
 }
 
 .appointments-page .appointment-row-actions button:hover {
-  background: #F5F1EC;
+  background: var(--surface-2);
   border-color: #AA9B8D;
 }
 
@@ -2470,13 +2458,13 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
 }
 
 .appointments-page .appointment-row-actions button:first-of-type {
-  border-color: #A98A61;
-  background: #B89B72;
-  color: #3A3026;
+  border-color: var(--champagne-hover);
+  background: var(--gold);
+  color: var(--text);
 }
 
 .appointments-page .appointment-row-actions button:first-of-type:hover {
-  background: #A88A63;
+  background: var(--champagne-hover);
 }
 
 .appointments-page .appointment-row-actions input,
@@ -2490,7 +2478,7 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
   border: 1px solid #C9BEB3;
   border-radius: 5px;
   background: #FFFFFF;
-  color: #4A3426;
+  color: var(--text);
   font: inherit;
 }
 
@@ -2536,14 +2524,14 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
 .prescriptions-page .history-list .history-item span,
 .prescriptions-page .history-list .history-item small { overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .prescriptions-page .history-list .history-item .history-patient-name { color: var(--text); font-size: 14.5px; font-weight: 550; line-height: 1.35; transition: color 220ms ease, text-shadow 220ms ease; }
-.prescriptions-page .history-list .history-item:hover .history-patient-name { color: #8D6A37; text-shadow: 0 0 9px rgba(184,155,114,.3); }
+.prescriptions-page .history-list .history-item:hover .history-patient-name { color: var(--rose-brown); text-shadow: 0 0 9px rgba(var(--champagne-rgb),.42); }
 .prescriptions-page .history-list .history-item.selected { border-color: var(--gold); background: var(--gold-soft); }
 .prescriptions-page .rx-modal-backdrop { position: fixed; z-index: 1200; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(43,34,27,.48); backdrop-filter: blur(5px); }
 .prescriptions-page .rx-detail-modal { display: flex; flex-direction: column; width: min(760px,100%); max-height: min(88vh,900px); overflow: hidden; border: 1px solid var(--line-glass); border-radius: 16px; background: var(--surface-glass-strong); box-shadow: 0 24px 80px rgba(35,27,21,.3); }
 .prescriptions-page .rx-modal-header,.prescriptions-page .rx-modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; }
 .prescriptions-page .rx-modal-header { border-bottom: 1px solid var(--line); }
 .prescriptions-page .rx-modal-header h2 { margin: 5px 0 3px; color: var(--text); font-size: 20px; }
-.prescriptions-page .rx-modal-header .eyebrow,.prescriptions-page .rx-modal-section > .eyebrow { color: #8D6A37; font-size: 11px; font-weight: 750; letter-spacing: .1em; }
+.prescriptions-page .rx-modal-header .eyebrow,.prescriptions-page .rx-modal-section > .eyebrow { color: var(--rose-brown); font-size: 11px; font-weight: 750; letter-spacing: .1em; }
 .prescriptions-page .rx-modal-header p { margin: 0; color: var(--muted); font-size: 12px; }
 .prescriptions-page .rx-modal-close { flex: 0 0 auto; }
 .prescriptions-page .rx-modal-body { display: grid; gap: 18px; min-height: 0; padding: 20px 22px; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: var(--gold) rgba(74,52,38,.08); scrollbar-width: thin; }

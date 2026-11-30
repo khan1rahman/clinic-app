@@ -1954,7 +1954,7 @@ export default function PatientsPage() {
           border: 1px solid #DED4C8;
           border-radius: 10px;
           background: #FFFDF9;
-          color: #4A3426;
+          color: var(--text);
           box-shadow: 0 24px 70px rgba(52, 43, 35, 0.28);
         }
 
@@ -1971,7 +1971,7 @@ export default function PatientsPage() {
 
         .new-patient-modal .patient-modal-header h2 {
           margin: 5px 0 5px;
-          color: #4A3426;
+          color: var(--text);
           font-size: 24px;
           font-weight: 700;
           line-height: 1.2;
@@ -1979,12 +1979,12 @@ export default function PatientsPage() {
 
         .new-patient-modal .patient-modal-header p {
           margin: 0;
-          color: #8A7565;
+          color: var(--dim);
           font-size: 13px;
         }
 
         .new-patient-modal .patient-modal-header .eyebrow {
-          color: #8A7565;
+          color: var(--dim);
           font-size: 10px;
           font-weight: 700;
           letter-spacing: 0.1em;
@@ -2008,13 +2008,13 @@ export default function PatientsPage() {
           display: flex;
           flex-direction: column;
           gap: 7px;
-          color: #4A3426;
+          color: var(--text);
           font-size: 13px;
           font-weight: 600;
         }
 
         .new-patient-modal .patient-form-grid label > span {
-          color: #4A3426;
+          color: var(--text);
           line-height: 1.2;
         }
 
@@ -2032,7 +2032,7 @@ export default function PatientsPage() {
           border-radius: 6px;
           outline: none;
           background: #FFFDF9;
-          color: #4A3426;
+          color: var(--text);
           padding: 0 11px;
           font-family: inherit;
           font-size: 13px;
@@ -2053,7 +2053,7 @@ export default function PatientsPage() {
 
         .new-patient-modal .patient-form-grid select option {
           background: #FFFDF9;
-          color: #4A3426;
+          color: var(--text);
         }
 
         .new-patient-modal .patient-form-full {
@@ -2310,7 +2310,7 @@ export default function PatientsPage() {
           padding: 0 18px;
           border-bottom: 1px solid var(--line);
           color: var(--muted);
-          font-family: "JetBrains Mono", monospace;
+          font-family: var(--font-manrope), sans-serif;
           font-size: 11px;
           font-weight: 700;
           text-transform: uppercase;
@@ -2335,7 +2335,7 @@ export default function PatientsPage() {
 
         .patient-code {
           color: var(--muted);
-          font-family: "JetBrains Mono", monospace;
+          font-family: var(--font-manrope), sans-serif;
           font-size: 12px;
           font-weight: 700;
         }
