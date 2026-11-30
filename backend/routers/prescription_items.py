@@ -142,9 +142,11 @@ def create_prescription_item(item: PrescriptionItemCreate):
                 dosage_quantity,
                 dosage_unit,
                 meal_timing,
-                duration_days
+                duration_days,
+                route,
+                instructions
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 prescription["patient_id"],
@@ -162,6 +164,8 @@ def create_prescription_item(item: PrescriptionItemCreate):
                 item.dosage_unit,
                 item.meal_timing,
                 item.duration_days,
+                item.route,
+                item.instructions,
             ),
         )
 
@@ -378,6 +382,8 @@ def update_prescription_item(
             "dosage_unit",
             "meal_timing",
             "duration_days",
+            "route",
+            "instructions",
         }
 
         fields = []

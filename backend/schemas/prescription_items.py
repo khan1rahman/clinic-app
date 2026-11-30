@@ -12,6 +12,8 @@ class PrescriptionItemCreate(BaseModel):
     frequency: str
     meal_timing: str
     duration_days: int
+    route: str | None = None
+    instructions: str | None = None
 
     sequence_no: int = 1
 
@@ -26,5 +28,7 @@ class PrescriptionItemUpdate(BaseModel):
     frequency: str | None = None
     meal_timing: str | None = None
     duration_days: int | None = None
+    route: str | None = None
+    instructions: str | None = None
 
     sequence_no: int | None = None

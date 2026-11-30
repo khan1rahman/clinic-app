@@ -97,6 +97,27 @@ type MedicineRow = {
   duration_days: string;
 };
 
+type PrescriptionEditRow = {
+  localId: number;
+  prescription_item_id?: number;
+  medicine_id: string;
+  dosage_quantity: string;
+  dosage_unit: string;
+  frequency: string[];
+  meal_timing: string;
+  duration_days: string;
+  route: string;
+  instructions: string;
+};
+
+type PrescriptionEditDraft = {
+  prescription_date: string;
+  follow_up_date: string;
+  general_instructions: string;
+  laboratory_tests: string;
+  rows: PrescriptionEditRow[];
+};
+
 async function request<T>(
   path: string,
   init?: RequestInit
@@ -177,13 +198,62 @@ const mealOptions = [
 function formatDate(value?: string | null) {
   if (!value) return "—";
 
-  const datePart = value.split("T")[0];
-  const parts = datePart.split("-");
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:$|[T ])/.exec(value);
+  if (!match) return "—";
 
-  if (parts.length !== 3) return value;
+  const [, year, month, day] = match;
+  if (!isValidDateParts(Number(year), Number(month), Number(day))) return "—";
 
-  const [year, month, day] = parts;
   return `${day}-${month}-${year}`;
+}
+
+function formatDateTime(value?: string | null) {
+  if (!value) return "—";
+
+  const match = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?$/.exec(value);
+  if (!match) return "—";
+
+  const [, year, month, day, hour, minute] = match;
+  if (
+    !isValidDateParts(Number(year), Number(month), Number(day)) ||
+    Number(hour) > 23 ||
+    Number(minute) > 59 ||
+    (match[6] !== undefined && Number(match[6]) > 59)
+  ) {
+    return "—";
+  }
+
+  return `${day}-${month}-${year} ${hour}:${minute}`;
+}
+
+function isValidDateParts(year: number, month: number, day: number) {
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const date = new Date(year, month - 1, day);
+  return (
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+  );
+}
+
+function getDateInputValue(value?: string | null) {
+  if (!value) return "";
+  const match = /^(\d{4}-\d{2}-\d{2})/.exec(value);
+  return match && formatDate(match[1]) !== "—" ? match[1] : "";
+}
+
+function combineDateWithExistingTime(date: string, currentValue?: string | null) {
+  if (!currentValue || formatDateTime(currentValue) === "—") return `${date}T00:00:00`;
+  const match = /^\d{4}-\d{2}-\d{2}[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)$/.exec(currentValue);
+  if (!match) return `${date}T00:00:00`;
+  return `${date}T${match[1]}`;
+}
+
+function getValidTimestamp(value?: string | null) {
+  if (!value) return null;
+
+  const timestamp = new Date(value).getTime();
+  return Number.isFinite(timestamp) ? timestamp : null;
 }
 
 function calculateAge(dateOfBirth?: string | null) {
@@ -232,6 +302,9 @@ export default function PrescriptionsPage() {
   ]);
 
   const [selectedRx, setSelectedRx] = useState("");
+  const [isEditingPrescription, setIsEditingPrescription] = useState(false);
+  const [editHasChanges, setEditHasChanges] = useState(false);
+  const [editDraft, setEditDraft] = useState<PrescriptionEditDraft | null>(null);
   const [search, setSearch] = useState("");
 
   const [loading, setLoading] = useState(true);
@@ -282,6 +355,26 @@ export default function PrescriptionsPage() {
     loadData();
   }, []);
 
+  useEffect(() => {
+    if (!selectedRx) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        requestClosePrescription();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedRx, isEditingPrescription, saving]);
+
   const activeMedicines = medicines.filter(
     (medicine) => medicine.is_active === 1
   );
@@ -307,7 +400,7 @@ export default function PrescriptionsPage() {
   const filteredRx = useMemo(() => {
     const q = search.toLowerCase().trim();
 
-    return [...prescriptions]
+    return prescriptions
       .filter((prescription) => {
         const patient = patients.find(
           (p) => p.patient_id === prescription.patient_id
@@ -320,11 +413,24 @@ export default function PrescriptionsPage() {
           String(prescription.prescription_id).includes(q)
         );
       })
-      .sort(
-        (a, b) =>
-          new Date(b.prescription_date).getTime() -
-          new Date(a.prescription_date).getTime()
-      );
+      .map((prescription, index) => ({ prescription, index }))
+      .sort((a, b) => {
+        const timestampA =
+          getValidTimestamp(a.prescription.created_at) ??
+          getValidTimestamp(a.prescription.prescription_date);
+        const timestampB =
+          getValidTimestamp(b.prescription.created_at) ??
+          getValidTimestamp(b.prescription.prescription_date);
+
+        if (timestampA === timestampB) {
+          return a.index - b.index;
+        }
+        if (timestampA === null) return 1;
+        if (timestampB === null) return -1;
+
+        return timestampB - timestampA;
+      })
+      .map(({ prescription }) => prescription);
   }, [prescriptions, patients, search]);
 
   const selectedPrescription = prescriptions.find(
@@ -358,6 +464,307 @@ export default function PrescriptionsPage() {
           selectedPrescription.doctor_id
       )
     : undefined;
+
+  function requestClosePrescription() {
+    if (saving) return;
+    if (
+      isEditingPrescription &&
+      editHasChanges &&
+      !window.confirm("Discard your unsaved prescription changes?")
+    ) {
+      return;
+    }
+
+    setIsEditingPrescription(false);
+    setEditHasChanges(false);
+    setEditDraft(null);
+    clearMessages();
+    setSelectedRx("");
+  }
+
+  function beginPrescriptionEdit() {
+    if (!selectedPrescription) return;
+
+    setEditDraft({
+      prescription_date: getDateInputValue(selectedPrescription.prescription_date),
+      follow_up_date: getDateInputValue(selectedPrescription.follow_up_date),
+      general_instructions: selectedPrescription.general_instructions || "",
+      laboratory_tests: selectedPrescription.laboratory_tests || "",
+      rows: selectedItems.length
+        ? selectedItems.map((item, index) => {
+            const legacyDosage = /^(\S+)(?:\s+(.+))?$/.exec(item.dosage || "");
+            const durationFromLegacy = Number.parseInt(item.duration || "", 10);
+
+            return {
+              localId: item.prescription_item_id || index + 1,
+              prescription_item_id: item.prescription_item_id,
+              medicine_id: item.medicine_id ? String(item.medicine_id) : "",
+              dosage_quantity: item.dosage_quantity || legacyDosage?.[1] || "",
+              dosage_unit: item.dosage_unit || legacyDosage?.[2] || "",
+              frequency: (item.frequency || "")
+                .split(",")
+                .map((value) => value.trim())
+                .filter(Boolean),
+              meal_timing: item.meal_timing || "",
+              duration_days: item.duration_days
+                ? String(item.duration_days)
+                : durationFromLegacy > 0
+                  ? String(durationFromLegacy)
+                  : "",
+              route: item.route || "",
+              instructions: item.instructions || "",
+            };
+          })
+        : [
+            {
+              localId: -1,
+              medicine_id: "",
+              dosage_quantity: "",
+              dosage_unit: "",
+              frequency: [],
+              meal_timing: "",
+              duration_days: "",
+              route: "",
+              instructions: "",
+            },
+          ],
+    });
+    clearMessages();
+    setEditHasChanges(false);
+    setIsEditingPrescription(true);
+  }
+
+  function updateEditRow(
+    localId: number,
+    field: keyof Omit<PrescriptionEditRow, "localId" | "prescription_item_id" | "frequency">,
+    value: string
+  ) {
+    setEditHasChanges(true);
+    setEditDraft((current) =>
+      current
+        ? {
+            ...current,
+            rows: current.rows.map((row) =>
+              row.localId === localId ? { ...row, [field]: value } : row
+            ),
+          }
+        : current
+    );
+  }
+
+  function toggleEditFrequency(localId: number, value: string) {
+    setEditHasChanges(true);
+    setEditDraft((current) =>
+      current
+        ? {
+            ...current,
+            rows: current.rows.map((row) => {
+              if (row.localId !== localId) return row;
+              const frequency = row.frequency.includes(value)
+                ? row.frequency.filter((item) => item !== value)
+                : [...row.frequency, value];
+              return { ...row, frequency };
+            }),
+          }
+        : current
+    );
+  }
+
+  function addEditMedicine() {
+    setEditHasChanges(true);
+    setEditDraft((current) => {
+      if (!current) return current;
+      const localId = Math.min(-1, ...current.rows.map((row) => row.localId - 1));
+      return {
+        ...current,
+        rows: [
+          ...current.rows,
+          {
+            localId,
+            medicine_id: "",
+            dosage_quantity: "",
+            dosage_unit: "",
+            frequency: [],
+            meal_timing: "",
+            duration_days: "",
+            route: "",
+            instructions: "",
+          },
+        ],
+      };
+    });
+  }
+
+  function removeEditMedicine(localId: number) {
+    setEditHasChanges(true);
+    setEditDraft((current) =>
+      current
+        ? { ...current, rows: current.rows.filter((row) => row.localId !== localId) }
+        : current
+    );
+  }
+
+  function cancelPrescriptionEdit() {
+    setIsEditingPrescription(false);
+    setEditHasChanges(false);
+    setEditDraft(null);
+    clearMessages();
+  }
+
+  async function refreshPrescriptionRecords() {
+    const [prescriptionRecords, prescriptionItems] = await Promise.all([
+      request<Prescription[]>("/prescriptions"),
+      request<PrescriptionItem[]>("/prescription-items"),
+    ]);
+    setPrescriptions(prescriptionRecords);
+    setItems(prescriptionItems);
+  }
+
+  async function savePrescriptionEdits() {
+    if (!selectedPrescription || !editDraft) return;
+    clearMessages();
+
+    if (!editDraft.prescription_date) {
+      setError("Prescription date is required.");
+      return;
+    }
+    if (!editDraft.rows.length) {
+      setError("Add at least one medicine.");
+      return;
+    }
+
+    for (let index = 0; index < editDraft.rows.length; index++) {
+      const row = editDraft.rows[index];
+      if (!row.medicine_id) {
+        setError(`Select a medicine for Medicine ${index + 1}.`);
+        return;
+      }
+      if (!row.dosage_quantity || !row.dosage_unit) {
+        setError(`Complete the dosage for Medicine ${index + 1}.`);
+        return;
+      }
+      if (!row.frequency.length) {
+        setError(`Select at least one frequency for Medicine ${index + 1}.`);
+        return;
+      }
+      const days = Number(row.duration_days);
+      if (!Number.isInteger(days) || days <= 0) {
+        setError(`Treatment duration for Medicine ${index + 1} must be a positive number.`);
+        return;
+      }
+    }
+
+    setSaving(true);
+    try {
+      await request<Prescription>(`/prescriptions/${selectedPrescription.prescription_id}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          prescription_date: combineDateWithExistingTime(
+            editDraft.prescription_date,
+            selectedPrescription.prescription_date
+          ),
+          follow_up_date: editDraft.follow_up_date || null,
+          general_instructions: editDraft.general_instructions.trim() || null,
+          laboratory_tests: editDraft.laboratory_tests.trim() || null,
+        }),
+      });
+
+      const savedRows: PrescriptionEditRow[] = [];
+      for (let index = 0; index < editDraft.rows.length; index++) {
+        const row = editDraft.rows[index];
+        const payload = {
+          ...(row.prescription_item_id && row.medicine_id !== String(
+            selectedItems.find((item) => item.prescription_item_id === row.prescription_item_id)?.medicine_id ?? ""
+          )
+            ? { medicine_id: Number(row.medicine_id) }
+            : {}),
+          dosage_quantity: row.dosage_quantity,
+          dosage_unit: row.dosage_unit,
+          frequency: row.frequency.join(", "),
+          meal_timing: row.meal_timing,
+          duration_days: Number(row.duration_days),
+          sequence_no: index + 1,
+          route: row.route.trim() || null,
+          instructions: row.instructions.trim() || null,
+        };
+
+        if (row.prescription_item_id) {
+          await request<PrescriptionItem>(`/prescription-items/${row.prescription_item_id}`, {
+            method: "PUT",
+            body: JSON.stringify(payload),
+          });
+          savedRows.push({ ...row, localId: row.prescription_item_id });
+        } else {
+          const createdItem = await request<PrescriptionItem>("/prescription-items", {
+            method: "POST",
+            body: JSON.stringify({
+              prescription_id: selectedPrescription.prescription_id,
+              medicine_id: Number(row.medicine_id),
+              dosage_quantity: row.dosage_quantity,
+              dosage_unit: row.dosage_unit,
+              frequency: row.frequency.join(", "),
+              meal_timing: row.meal_timing,
+              duration_days: Number(row.duration_days),
+              sequence_no: index + 1,
+              route: row.route.trim() || null,
+              instructions: row.instructions.trim() || null,
+            }),
+          });
+          const createdRow = {
+            ...row,
+            localId: createdItem.prescription_item_id,
+            prescription_item_id: createdItem.prescription_item_id,
+          };
+          savedRows.push(createdRow);
+          setEditDraft((current) =>
+            current
+              ? {
+                  ...current,
+                  rows: current.rows.map((currentRow) =>
+                    currentRow.localId === row.localId ? createdRow : currentRow
+                  ),
+                }
+              : current
+          );
+        }
+      }
+
+      const retainedIds = new Set(
+        editDraft.rows
+          .map((row) => row.prescription_item_id)
+          .filter((id): id is number => Boolean(id))
+      );
+      const removedItems = selectedItems.filter(
+        (item) => !retainedIds.has(item.prescription_item_id)
+      );
+      for (const item of removedItems) {
+        await request(`/prescription-items/${item.prescription_item_id}`, {
+          method: "DELETE",
+        });
+      }
+
+      await refreshPrescriptionRecords();
+      setEditDraft({ ...editDraft, rows: savedRows });
+      setIsEditingPrescription(false);
+      setEditHasChanges(false);
+      setSuccess(`Prescription #${selectedPrescription.prescription_id} updated successfully.`);
+      notifyAction(
+        "Prescription updated",
+        `Prescription #${selectedPrescription.prescription_id} was updated.`
+      );
+    } catch (e) {
+      try {
+        await refreshPrescriptionRecords();
+      } catch {
+        // Keep the edit draft available even if the refresh also fails.
+      }
+      setError(
+        e instanceof Error ? e.message : "Unable to update prescription."
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
 
   function clearMessages() {
     setError("");
@@ -1374,7 +1781,7 @@ export default function PrescriptionsPage() {
                             }
                           </strong>
 
-                          <span>
+                          <span className="history-patient-name">
                             {patients.find(
                               (patient) =>
                                 patient.patient_id ===
@@ -1406,145 +1813,357 @@ export default function PrescriptionsPage() {
                 </div>
               )}
 
-              {selectedPrescription && (
-                <div className="rx-detail">
-                  <div className="eyebrow">
-                    RX #
-                    {
-                      selectedPrescription.prescription_id
-                    }
-                  </div>
-
-                  <h3>
-                    {patients.find(
-                      (patient) =>
-                        patient.patient_id ===
-                        selectedPrescription.patient_id
-                    )?.name || "Patient"}
-                  </h3>
-
-                  <div className="detail-grid">
-                    <div>
-                      <span>
-                        Prescription Date
-                      </span>
-
-                      <strong>
-                        {
-                          selectedPrescription.prescription_date
-                        }
-                      </strong>
-                    </div>
-
-                    <div>
-                      <span>
-                        Follow-up
-                      </span>
-
-                      <strong>
-                        {
-                          selectedPrescription.follow_up_date ||
-                          "—"
-                        }
-                      </strong>
-                    </div>
-                  </div>
-
-                  <div className="print-action">
-                    <button
-                      type="button"
-                      className="primary-button"
-                      onClick={printPrescription}
-                    >
-                      <Printer size={16} />
-                      Print Prescription
-                    </button>
-                  </div>
-
-                  {selectedPrescription.laboratory_tests && (
-                    <div className="history-instructions">
-                      <div className="eyebrow">
-                        LABORATORY TESTS
-                      </div>
-
-                      <p>
-                        {
-                          selectedPrescription.laboratory_tests
-                        }
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="history-meds">
-                    <div className="eyebrow">
-                      MEDICINES
-                    </div>
-
-                    {selectedItems.length ? (
-                      selectedItems.map((item) => (
-                        <div
-                          className="history-med"
-                          key={
-                            item.prescription_item_id
-                          }
-                        >
-                          <strong>
-                            {item.medicine_name}
-                          </strong>
-
-                          <span>
-                            {[
-                              item.generic_name,
-                              item.form,
-                              item.strength,
-                            ]
-                              .filter(Boolean)
-                              .join(" · ")}
-                          </span>
-
-                          <span>
-                            {[
-                              item.dosage_quantity &&
-                                item.dosage_unit
-                                ? `${item.dosage_quantity} ${item.dosage_unit}`
-                                : item.dosage,
-                              item.frequency,
-                              item.meal_timing,
-                              item.duration_days
-                                ? `${item.duration_days} days`
-                                : item.duration,
-                            ]
-                              .filter(Boolean)
-                              .join(" · ")}
-                          </span>
-                        </div>
-                      ))
-                    ) : (
-                      <p>
-                        No medicine items recorded.
-                      </p>
-                    )}
-                  </div>
-
-                  {selectedPrescription.general_instructions && (
-                    <div className="history-instructions">
-                      <div className="eyebrow">
-                        GENERAL INSTRUCTIONS
-                      </div>
-
-                      <p>
-                        {
-                          selectedPrescription.general_instructions
-                        }
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
             </aside>
           </div>
         </section>
       </main>
+
+      {selectedPrescription && (
+        <div
+          className="rx-modal-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              requestClosePrescription();
+            }
+          }}
+        >
+          <section
+            className="rx-detail-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prescription-modal-title"
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <header className="rx-modal-header">
+              <div>
+                <div className="eyebrow">PRESCRIPTION DETAILS</div>
+                <h2 id="prescription-modal-title">
+                  Prescription #{selectedPrescription.prescription_id}
+                </h2>
+                <p>
+                  {selectedPrintPatient?.name ||
+                    `Patient #${selectedPrescription.patient_id}`}
+                  {selectedPrintPatient?.patient_code
+                    ? ` · ${selectedPrintPatient.patient_code}`
+                    : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="icon-button rx-modal-close"
+                onClick={requestClosePrescription}
+                disabled={saving}
+                aria-label="Close prescription details"
+              >
+                <X size={18} />
+              </button>
+            </header>
+
+            <div className="rx-modal-body">
+              {error && (
+                <div className="rx-edit-message error" role="alert">
+                  {error}
+                </div>
+              )}
+              {success && (
+                <div className="rx-edit-message success" role="status">
+                  {success}
+                </div>
+              )}
+              {isEditingPrescription && editDraft ? (
+                <fieldset className="rx-edit-form" disabled={saving}>
+                  <div className="rx-edit-context">
+                    <div><span>Patient</span><strong>{selectedPrintPatient?.name || `Patient #${selectedPrescription.patient_id}`}</strong></div>
+                    <div><span>Doctor</span><strong>{selectedPrintDoctor?.doctor_name || `Doctor #${selectedPrescription.doctor_id}`}</strong></div>
+                    <div><span>Visit</span><strong>Visit #{selectedPrescription.visit_id}</strong></div>
+                  </div>
+
+                  <div className="rx-edit-date-grid">
+                    <label>
+                      Prescription date
+                      <input
+                        type="date"
+                        value={editDraft.prescription_date}
+                        onChange={(event) => {
+                          setEditHasChanges(true);
+                          setEditDraft({ ...editDraft, prescription_date: event.target.value });
+                        }}
+                      />
+                    </label>
+                    <label>
+                      Follow-up date
+                      <input
+                        type="date"
+                        value={editDraft.follow_up_date}
+                        onChange={(event) => {
+                          setEditHasChanges(true);
+                          setEditDraft({ ...editDraft, follow_up_date: event.target.value });
+                        }}
+                      />
+                    </label>
+                  </div>
+
+                  <section className="rx-edit-section">
+                    <div className="rx-edit-section-heading">
+                      <div>
+                        <div className="eyebrow">MEDICINES</div>
+                        <h3>Prescription items</h3>
+                      </div>
+                      <button type="button" className="secondary-button" onClick={addEditMedicine} disabled={saving}>
+                        <Plus size={15} /> Add medicine
+                      </button>
+                    </div>
+
+                    {editDraft.rows.map((row, index) => {
+                      const currentMedicine = medicines.find(
+                        (medicine) => String(medicine.medicine_id) === row.medicine_id
+                      );
+                      const medicineOptions = medicines.filter(
+                        (medicine) => medicine.is_active === 1 || medicine.medicine_id === currentMedicine?.medicine_id
+                      );
+                      const quantityOptions = row.dosage_quantity && !dosageQuantities.includes(row.dosage_quantity)
+                        ? [row.dosage_quantity, ...dosageQuantities]
+                        : dosageQuantities;
+                      const unitOptions = row.dosage_unit && !dosageUnits.includes(row.dosage_unit)
+                        ? [row.dosage_unit, ...dosageUnits]
+                        : dosageUnits;
+                      const rowFrequencyOptions = [...new Set([...frequencyOptions, ...row.frequency])];
+                      const rowMealOptions = row.meal_timing && !mealOptions.includes(row.meal_timing)
+                        ? [row.meal_timing, ...mealOptions]
+                        : mealOptions;
+
+                      return (
+                        <article className="rx-edit-medicine" key={row.localId}>
+                          <div className="rx-edit-medicine-heading">
+                            <h4>Medicine {index + 1}</h4>
+                            <button type="button" className="rx-edit-remove" onClick={() => removeEditMedicine(row.localId)} disabled={saving} aria-label={`Remove medicine ${index + 1}`}>
+                              <Trash2 size={15} /> Remove
+                            </button>
+                          </div>
+                          <label>
+                            Medicine
+                            <select value={row.medicine_id} onChange={(event) => updateEditRow(row.localId, "medicine_id", event.target.value)}>
+                              <option value="">Select medicine</option>
+                              {medicineOptions.map((medicine) => (
+                                <option key={medicine.medicine_id} value={medicine.medicine_id}>
+                                  {medicine.medicine_name}{medicine.is_active !== 1 ? " (Inactive · existing)" : ""}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+                          <div className="rx-edit-dosage-grid">
+                            <label>
+                              Quantity
+                              <select value={row.dosage_quantity} onChange={(event) => updateEditRow(row.localId, "dosage_quantity", event.target.value)}>
+                                <option value="">Select quantity</option>
+                                {quantityOptions.map((quantity) => <option key={quantity} value={quantity}>{quantity}</option>)}
+                              </select>
+                            </label>
+                            <label>
+                              Unit
+                              <select value={row.dosage_unit} onChange={(event) => updateEditRow(row.localId, "dosage_unit", event.target.value)}>
+                                <option value="">Select unit</option>
+                                {unitOptions.map((unit) => <option key={unit} value={unit}>{unit}</option>)}
+                              </select>
+                            </label>
+                            <label>
+                              Duration (days)
+                              <input type="number" min="1" step="1" value={row.duration_days} onChange={(event) => updateEditRow(row.localId, "duration_days", event.target.value)} />
+                            </label>
+                            <label>
+                              Meal timing
+                              <select value={row.meal_timing} onChange={(event) => updateEditRow(row.localId, "meal_timing", event.target.value)}>
+                                <option value="">Select meal timing</option>
+                                {rowMealOptions.map((meal) => <option key={meal} value={meal}>{meal}</option>)}
+                              </select>
+                            </label>
+                          </div>
+                          <fieldset className="rx-edit-frequency">
+                            <legend>Frequency</legend>
+                            {rowFrequencyOptions.map((frequency) => (
+                              <button
+                                type="button"
+                                key={frequency}
+                                className={row.frequency.includes(frequency) ? "selected" : ""}
+                                aria-pressed={row.frequency.includes(frequency)}
+                                onClick={() => toggleEditFrequency(row.localId, frequency)}
+                              >
+                                {frequency}
+                              </button>
+                            ))}
+                          </fieldset>
+                          <label>
+                            Route
+                            <input value={row.route} onChange={(event) => updateEditRow(row.localId, "route", event.target.value)} placeholder="Optional route" />
+                          </label>
+                          <label>
+                            Medicine instructions
+                            <textarea rows={2} value={row.instructions} onChange={(event) => updateEditRow(row.localId, "instructions", event.target.value)} placeholder="Optional instructions" />
+                          </label>
+                        </article>
+                      );
+                    })}
+                  </section>
+
+                  <label className="rx-edit-wide-field">
+                    Laboratory tests
+                    <textarea rows={3} value={editDraft.laboratory_tests} onChange={(event) => {
+                      setEditHasChanges(true);
+                      setEditDraft({ ...editDraft, laboratory_tests: event.target.value });
+                    }} />
+                  </label>
+                  <label className="rx-edit-wide-field">
+                    General instructions
+                    <textarea rows={3} value={editDraft.general_instructions} onChange={(event) => {
+                      setEditHasChanges(true);
+                      setEditDraft({ ...editDraft, general_instructions: event.target.value });
+                    }} />
+                  </label>
+                </fieldset>
+              ) : (
+                <>
+              <section className="rx-modal-section">
+                <div className="eyebrow">VISIT INFORMATION</div>
+                <div className="rx-modal-metadata">
+                  <div>
+                    <span>Patient</span>
+                    <strong>
+                      {selectedPrintPatient?.name ||
+                        `Patient #${selectedPrescription.patient_id}`}
+                    </strong>
+                    {selectedPrintPatient?.patient_code && (
+                      <small>{selectedPrintPatient.patient_code}</small>
+                    )}
+                  </div>
+                  <div>
+                    <span>Doctor</span>
+                    <strong>
+                      {selectedPrintDoctor?.doctor_name ||
+                        `Doctor #${selectedPrescription.doctor_id}`}
+                    </strong>
+                  </div>
+                  <div>
+                    <span>Prescription date</span>
+                    <strong>{formatDate(selectedPrescription.prescription_date)}</strong>
+                  </div>
+                  <div>
+                    <span>Follow-up date</span>
+                    <strong>{formatDate(selectedPrescription.follow_up_date)}</strong>
+                  </div>
+                  <div>
+                    <span>Visit</span>
+                    <strong>Visit #{selectedPrescription.visit_id}</strong>
+                  </div>
+                  {selectedPrescription.created_at && (
+                    <div>
+                      <span>Record created</span>
+                      <strong>{formatDateTime(selectedPrescription.created_at)}</strong>
+                    </div>
+                  )}
+                  {selectedPrescription.pdf_path && (
+                    <div className="rx-modal-full-field">
+                      <span>Prescription file</span>
+                      <strong>{selectedPrescription.pdf_path}</strong>
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              <section className="rx-modal-section">
+                <div className="eyebrow">MEDICINES</div>
+                {selectedItems.length ? (
+                  <div className="rx-modal-medicines">
+                    {selectedItems.map((item, index) => {
+                      const dosage =
+                        item.dosage_quantity && item.dosage_unit
+                          ? `${item.dosage_quantity} ${item.dosage_unit}`
+                          : item.dosage;
+                      const duration = item.duration_days
+                        ? `${item.duration_days} days`
+                        : item.duration;
+                      const medicineDetails = [
+                        item.generic_name,
+                        item.form,
+                        item.strength,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ");
+
+                      return (
+                        <article
+                          className="rx-modal-medicine"
+                          key={item.prescription_item_id}
+                        >
+                          <div className="rx-modal-medicine-heading">
+                            <span>{String(index + 1).padStart(2, "0")}</span>
+                            <div>
+                              <h3>{item.medicine_name}</h3>
+                              {medicineDetails && <small>{medicineDetails}</small>}
+                            </div>
+                          </div>
+                          <div className="rx-modal-medicine-fields">
+                            <div><span>Dosage</span><strong>{dosage || "—"}</strong></div>
+                            <div><span>Frequency</span><strong>{item.frequency || "—"}</strong></div>
+                            <div><span>Duration</span><strong>{duration || "—"}</strong></div>
+                            <div><span>Meal timing</span><strong>{item.meal_timing || "—"}</strong></div>
+                            {item.route && (
+                              <div><span>Route</span><strong>{item.route}</strong></div>
+                            )}
+                          </div>
+                          {item.instructions && (
+                            <p className="rx-modal-medicine-note">{item.instructions}</p>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="rx-modal-empty">No medicine items recorded.</p>
+                )}
+              </section>
+
+              {selectedPrescription.laboratory_tests && (
+                <section className="rx-modal-section">
+                  <div className="eyebrow">LABORATORY TESTS</div>
+                  <p className="rx-modal-note">
+                    {selectedPrescription.laboratory_tests}
+                  </p>
+                </section>
+              )}
+
+              {selectedPrescription.general_instructions && (
+                <section className="rx-modal-section">
+                  <div className="eyebrow">GENERAL INSTRUCTIONS</div>
+                  <p className="rx-modal-note">
+                    {selectedPrescription.general_instructions}
+                  </p>
+                </section>
+              )}
+                </>
+              )}
+            </div>
+
+            <footer className="rx-modal-footer">
+              {isEditingPrescription ? (
+                <>
+                  <button type="button" className="secondary-button" onClick={cancelPrescriptionEdit} disabled={saving}>Cancel</button>
+                  <button type="button" className="primary-button" onClick={savePrescriptionEdits} disabled={saving}>
+                    {saving ? "Saving..." : "Save Changes"}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button type="button" className="secondary-button" onClick={requestClosePrescription} disabled={saving}>Close</button>
+                  <button type="button" className="secondary-button rx-update-button" onClick={beginPrescriptionEdit} disabled={saving}>Update Prescription</button>
+                  <button type="button" className="primary-button" onClick={printPrescription} disabled={saving}>
+                    <Printer size={16} /> Print Prescription
+                  </button>
+                </>
+              )}
+            </footer>
+          </section>
+        </div>
+      )}
 
       {selectedPrescription && (
         <div className="print-prescription">
