@@ -3013,21 +3013,232 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
 }
 
 /* Future images and layout — existing dashboard heading becomes a hero surface. */
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content {
+  position: relative;
+  isolation: isolate;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8px 12px 14px;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 14% 0%, rgba(255,255,255,.42), transparent 38%),
+    radial-gradient(ellipse at 88% 12%, rgba(var(--champagne-rgb),.18), transparent 36%),
+    linear-gradient(145deg, rgba(105,72,68,.25), rgba(133,93,88,.2) 48%, rgba(105,72,68,.24));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.54),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.16),
+    0 24px 58px rgba(74,49,47,.1);
+  pointer-events: none;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content::before {
+    backdrop-filter: blur(24px) saturate(1.12);
+    -webkit-backdrop-filter: blur(24px) saturate(1.12);
+  }
+}
+
+/* Keep the app chrome on the same warm glass canvas as its page content. */
+.app-shell {
+  background-color: var(--warm-ivory);
+  background-image:
+    radial-gradient(ellipse at 82% 0%, rgba(255,255,255,.5), transparent 38rem),
+    linear-gradient(145deg, #F7F1E9, #F2E9DE);
+}
+.app-shell .sidebar {
+  border-right-color: rgba(255,255,255,.62);
+  background: linear-gradient(165deg, rgba(247,241,233,.96), rgba(242,233,222,.94));
+  box-shadow: 8px 0 28px rgba(74,49,47,.055), inset -1px 0 0 rgba(255,255,255,.7);
+}
+.app-shell .topbar {
+  border-bottom-color: rgba(255,255,255,.64);
+  background: linear-gradient(105deg, rgba(247,241,233,.94), rgba(250,246,240,.9));
+  box-shadow: 0 5px 18px rgba(74,49,47,.045);
+}
+.app-shell .brand,
+.app-shell .sidebar-footer {
+  background: transparent;
+  border-color: rgba(255,255,255,.58);
+}
+.app-shell .nav-item.active {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 4px 12px rgba(74,49,47,.1);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .app-shell .sidebar,
+  .app-shell .topbar {
+    backdrop-filter: blur(18px) saturate(1.08);
+    -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  }
+}
+
+/* Shared warm liquid-glass surfaces across the existing non-dashboard routes. */
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main,
+.appointments-page {
+  background-color: var(--warm-ivory);
+  background-image:
+    radial-gradient(ellipse at 76% 0%, rgba(255,255,255,.62), transparent 34rem),
+    radial-gradient(ellipse at 12% 24%, rgba(var(--champagne-rgb),.16), transparent 38rem),
+    linear-gradient(145deg, rgba(105,72,68,.12), rgba(133,93,88,.08) 48%, rgba(105,72,68,.13));
+}
+
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .content > .page-heading,
+.appointments-page .page-heading,
+.appointments-header,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointments-toolbar,
+.appointments-page .appointments-toolbar {
+  border-color: rgba(255,255,255,.56);
+  background:
+    linear-gradient(120deg, rgba(255,255,255,.34), rgba(255,255,255,.12)),
+    linear-gradient(145deg, rgba(133,93,88,.09), rgba(var(--champagne-rgb),.13));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.78),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.15),
+    0 16px 34px rgba(74,49,47,.12);
+}
+
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .panel,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointments-panel,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-detail-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .stat,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .clinical-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .consultation-editor,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .clinical-history-panel,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .consultation-field,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-editor,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-history,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-summary-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-status-toolbar,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-expanded-detail,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-info-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-summary-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-history-section,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-visit-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-history-row,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .medicine-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-modal-medicine,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-modal-metadata > div,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .prescriptions-page .history-list .history-item:not(.selected),
+.appointments-page .appointments-panel,
+.appointments-page .appointment-detail-card,
+.appointments-page .appointment-summary-card,
+.appointments-page .appointment-status-toolbar,
+.appointments-page .patient-expanded-detail,
+.appointments-page .patient-info-card,
+.appointments-page .patient-summary-card,
+.appointments-page .patient-history-section,
+.appointments-page .patient-visit-card,
+.appointments-page .patient-history-row,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main [class*="panel"]:not([class*="header"]):not([class*="footer"]),
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main [class*="card"],
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main [class*="stat"]:not([class*="stats"]):not([class*="Selected"]) {
+  border-color: rgba(255,255,255,.58);
+  background-color: rgba(255,255,255,.2);
+  background-image:
+    radial-gradient(ellipse at 9% 0%, rgba(255,255,255,.42), transparent 46%),
+    linear-gradient(145deg, rgba(133,93,88,.09), rgba(74,49,47,.045)),
+    linear-gradient(145deg, rgba(255,255,255,.38), rgba(250,239,225,.24));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.8),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.14),
+    0 16px 34px rgba(74,49,47,.12),
+    0 3px 9px rgba(74,49,47,.06);
+}
+
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .stats-grid .stat-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .module-grid .module-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-summary-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-info-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-summary-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-visit-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-history-row,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .medicine-card,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-modal-medicine,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .prescriptions-page .history-list .history-item,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main [class*="stat"]:not([class*="stats"]):not([class*="Selected"]) {
+  transition: border-color var(--motion-standard) ease, background-color var(--motion-standard) ease, box-shadow var(--motion-standard) ease;
+}
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .stats-grid .stat-card:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .module-grid .module-card:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-summary-card:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-visit-card:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-history-row:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .medicine-card:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-modal-medicine:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .prescriptions-page .history-list .history-item:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main [class*="stat"]:not([class*="stats"]):not([class*="Selected"]):hover {
+  border-color: rgba(var(--champagne-rgb),.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.94),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.18),
+    0 21px 40px rgba(74,49,47,.16);
+}
+
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .panel-header,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointments-panel-header,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .clinical-card-header,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .editor-header,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-editor > .panel-header,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-history > .panel-header {
+  background-image: linear-gradient(105deg, rgba(133,93,88,.07), rgba(var(--champagne-rgb),.13) 58%, rgba(255,255,255,.22));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-table-row,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patients-table-row,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .consultation-layout .queue-row,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .visit-history-row,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-status-table tbody tr {
+  background-color: rgba(255,255,255,.14);
+  transition: background-color var(--motion-standard) ease, box-shadow var(--motion-standard) ease;
+}
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-table-row:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patients-table-row:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .consultation-layout .queue-row:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .visit-history-row:hover,
+.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-status-table tbody tr:hover {
+  background-color: rgba(var(--champagne-rgb),.15);
+  box-shadow: inset 3px 0 0 rgba(var(--champagne-rgb),.7), 0 5px 14px rgba(74,49,47,.06);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .content > .page-heading,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .panel,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointments-panel,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .clinical-card,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .consultation-editor,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-editor,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .rx-history,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .appointment-summary-card,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-info-card,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-summary-card,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .patient-visit-card,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .medicine-card,
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .prescriptions-page .history-list .history-item:not(.selected),
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main [class*="panel"]:not([class*="header"]):not([class*="footer"]),
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main [class*="card"],
+  .app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])) .main [class*="stat"]:not([class*="stats"]):not([class*="Selected"]) {
+    backdrop-filter: blur(18px) saturate(1.12);
+    -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  }
+}
 .app-shell:has(.nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading {
   position: relative;
   min-height: 210px;
   align-items: center;
   padding: 26px 30px;
   overflow: hidden;
-  border: 1px solid rgba(var(--champagne-rgb),.4);
+  border: 1px solid rgba(255,255,255,.78);
   border-radius: 16px;
   background-color: var(--warm-ivory);
   background-image:
-    linear-gradient(90deg, rgba(247,241,233,.98) 0%, rgba(247,241,233,.96) 34%, rgba(247,241,233,.78) 52%, rgba(247,241,233,.12) 100%),
+    linear-gradient(110deg, rgba(133,93,88,.1), rgba(74,49,47,.08)),
+    linear-gradient(90deg, rgba(247,241,233,.8) 0%, rgba(247,241,233,.72) 34%, rgba(247,241,233,.5) 55%, rgba(247,241,233,.08) 100%),
     url("/images/clinic-dashboard-hero.webp");
-  background-position: center, center right;
+  background-position: center, center, center right;
   background-size: cover;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.88), var(--shadow-soft);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(var(--champagne-rgb),.28), 0 22px 46px rgba(74,49,47,.17), 0 5px 12px rgba(74,49,47,.08);
 }
 .app-shell:has(.nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading h1 {
   color: var(--rose-brown);
@@ -3042,9 +3253,10 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
     min-height: 190px;
     padding: 20px;
     background-image:
-      linear-gradient(90deg, rgba(247,241,233,.98) 0%, rgba(247,241,233,.91) 58%, rgba(247,241,233,.55) 100%),
+      linear-gradient(110deg, rgba(133,93,88,.1), rgba(74,49,47,.08)),
+      linear-gradient(90deg, rgba(247,241,233,.82) 0%, rgba(247,241,233,.7) 58%, rgba(247,241,233,.38) 100%),
       url("/images/clinic-dashboard-hero.webp");
-    background-position: center, 64% center;
+    background-position: center, center, 64% center;
   }
 }
 .treatments-page .tabs-bar {
@@ -3191,14 +3403,15 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.86);
   background:
-    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.82), transparent 58%),
-    linear-gradient(145deg, rgba(255,255,255,.68), rgba(250,239,225,.53));
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.56), transparent 58%),
+    linear-gradient(145deg, rgba(133,93,88,.1), rgba(74,49,47,.06)),
+    linear-gradient(145deg, rgba(255,255,255,.43), rgba(250,239,225,.29));
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.98),
     inset 1px 0 0 rgba(255,255,255,.46),
-    inset 0 -1px 0 rgba(var(--champagne-rgb),.24),
-    0 9px 24px rgba(74,49,47,.12),
-    0 2px 5px rgba(74,49,47,.06);
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.3),
+    0 16px 34px rgba(74,49,47,.17),
+    0 4px 10px rgba(74,49,47,.09);
   transition: border-color var(--motion-standard) ease, background var(--motion-standard) ease, box-shadow var(--motion-standard) ease;
   transform: none;
 }
@@ -3242,8 +3455,9 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
 .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card:hover {
   border-color: rgba(255,255,255,.98);
   background:
-    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.96), transparent 62%),
-    linear-gradient(145deg, rgba(255,255,255,.77), rgba(248,231,207,.64));
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.78), transparent 62%),
+    linear-gradient(145deg, rgba(133,93,88,.12), rgba(74,49,47,.08)),
+    linear-gradient(145deg, rgba(255,255,255,.58), rgba(248,231,207,.45));
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,1),
     inset 1px 0 0 rgba(255,255,255,.6),
@@ -3265,14 +3479,15 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
   isolation: isolate;
   border: 1px solid rgba(255,255,255,.82);
   background:
-    radial-gradient(ellipse at 8% 0%, rgba(255,255,255,.74), transparent 50%),
-    linear-gradient(155deg, rgba(255,255,255,.72), rgba(249,240,229,.56));
+    radial-gradient(ellipse at 8% 0%, rgba(255,255,255,.5), transparent 50%),
+    linear-gradient(155deg, rgba(133,93,88,.1), rgba(74,49,47,.06)),
+    linear-gradient(155deg, rgba(255,255,255,.44), rgba(249,240,229,.3));
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.98),
     inset 1px 0 0 rgba(255,255,255,.42),
-    inset 0 -1px 0 rgba(var(--champagne-rgb),.22),
-    0 12px 30px rgba(74,49,47,.13),
-    0 2px 6px rgba(74,49,47,.06);
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.28),
+    0 20px 42px rgba(74,49,47,.17),
+    0 5px 12px rgba(74,49,47,.09);
 }
 .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel > .panel-header {
   background:
@@ -3280,13 +3495,15 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
   box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
 }
 .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .queue-row {
+  border: 1px solid rgba(255,255,255,.52);
   border-bottom-color: rgba(255,255,255,.62);
-  background: rgba(255,255,255,.19);
+  background: linear-gradient(110deg, rgba(133,93,88,.07), rgba(74,49,47,.04)), linear-gradient(110deg, rgba(255,255,255,.22), rgba(255,255,255,.07));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.58), 0 3px 10px rgba(74,49,47,.045);
   transition: background var(--motion-standard) ease, box-shadow var(--motion-standard) ease;
 }
 .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .queue-row:hover {
   background: linear-gradient(100deg, rgba(255,255,255,.62), rgba(var(--champagne-rgb),.2));
-  box-shadow: inset 3px 0 0 rgba(var(--champagne-rgb),.82), inset 0 1px 0 rgba(255,255,255,.72);
+  box-shadow: inset 3px 0 0 rgba(var(--champagne-rgb),.82), inset 0 1px 0 rgba(255,255,255,.72), 0 6px 14px rgba(74,49,47,.08);
 }
 .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .queue-number,
 .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .mono-chip,
@@ -3319,11 +3536,12 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
   box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(74,49,47,.14), 0 0 0 1px rgba(var(--champagne-rgb),.18);
 }
 @supports (backdrop-filter: blur(1px)) {
+  .app-shell:has(.nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading,
   .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading::before,
   .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card::before,
   .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card::before {
-    backdrop-filter: blur(12px) saturate(1.12);
-    -webkit-backdrop-filter: blur(12px) saturate(1.12);
+    backdrop-filter: blur(16px) saturate(1.14);
+    -webkit-backdrop-filter: blur(16px) saturate(1.14);
   }
   .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel {
     backdrop-filter: blur(18px) saturate(1.1);
