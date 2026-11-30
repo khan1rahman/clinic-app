@@ -183,16 +183,16 @@ export default function DoctorsPage() {
         </div>
         <nav>
           <div className="nav-section">WORKSPACE</div>
-          <a className="nav-item" href="/"><LayoutDashboard size={17} /> Dashboard</a>
-          <a className="nav-item" href="/appointments"><CalendarDays size={17} /> Appointments</a>
-          <a className="nav-item" href="/patients"><Users size={17} /> Patients</a>
-          <a className="nav-item" href="/consultations"><Stethoscope size={17} /> Consultations</a>
+          <a className="nav-item" href="/" aria-label="Dashboard" data-nav-label="Dashboard"><LayoutDashboard size={17} /> Dashboard</a>
+          <a className="nav-item" href="/appointments" aria-label="Appointments" data-nav-label="Appointments"><CalendarDays size={17} /> Appointments</a>
+          <a className="nav-item" href="/patients" aria-label="Patients" data-nav-label="Patients"><Users size={17} /> Patients</a>
+          <a className="nav-item" href="/consultations" aria-label="Consultations" data-nav-label="Consultations"><Stethoscope size={17} /> Consultations</a>
           <div className="nav-section">CLINICAL</div>
-          <a className="nav-item" href="/treatments"><Activity size={17} /> Treatments</a>
-          <a className="nav-item" href="/prescriptions"><FileText size={17} /> Prescriptions</a>
-          <a className="nav-item" href="/medicines"><Pill size={17} /> Medicine Library</a>
+          <a className="nav-item" href="/treatments" aria-label="Treatments" data-nav-label="Treatments"><Activity size={17} /> Treatments</a>
+          <a className="nav-item" href="/prescriptions" aria-label="Prescriptions" data-nav-label="Prescriptions"><FileText size={17} /> Prescriptions</a>
+          <a className="nav-item" href="/medicines" aria-label="Medicine Library" data-nav-label="Medicine Library"><Pill size={17} /> Medicine Library</a>
           <div className="nav-section">ADMINISTRATION</div>
-          <a className="nav-item active" href="/doctors"><Stethoscope size={17} /> Doctors Catalog</a>
+          <a className="nav-item active" href="/doctors" aria-label="Doctors Catalog" aria-current="page" data-nav-label="Doctors Catalog"><Stethoscope size={17} /> Doctors Catalog</a>
         </nav>
         <div className="sidebar-footer">
           <span className="online-dot" /> FastAPI · SQLite online

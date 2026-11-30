@@ -2,15 +2,20 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  Activity,
   ArrowLeft,
+  CalendarDays,
   FileText,
+  LayoutDashboard,
   Pill,
   Plus,
   Printer,
   RefreshCw,
   Search,
+  Settings2,
   Stethoscope,
   Trash2,
+  Users,
   X
 } from "lucide-react";
 import { notifyAction } from "../components/action-toast";
@@ -1094,32 +1099,40 @@ export default function PrescriptionsPage() {
           <a
             className="nav-item"
             href="/"
+            aria-label="Dashboard"
+            data-nav-label="Dashboard"
           >
-            <FileText size={17} />
+            <LayoutDashboard size={17} />
             Dashboard
           </a>
 
           <a
             className="nav-item"
             href="/appointments"
+            aria-label="Appointments"
+            data-nav-label="Appointments"
           >
-            <FileText size={17} />
+            <CalendarDays size={17} />
             Appointments
           </a>
 
           <a
             className="nav-item"
             href="/patients"
+            aria-label="Patients"
+            data-nav-label="Patients"
           >
-            <FileText size={17} />
+            <Users size={17} />
             Patients
           </a>
 
           <a
             className="nav-item"
             href="/consultations"
+            aria-label="Consultations"
+            data-nav-label="Consultations"
           >
-            <FileText size={17} />
+            <Stethoscope size={17} />
             Consultations
           </a>
 
@@ -1130,26 +1143,31 @@ export default function PrescriptionsPage() {
           <a
             className="nav-item"
             href="/treatments"
+            aria-label="Treatments"
+            data-nav-label="Treatments"
           >
-            <FileText size={17} />
+            <Activity size={17} />
             Treatments
           </a>
 
           <a
             className="nav-item active"
             href="/prescriptions"
+            aria-label="Prescriptions"
+            aria-current="page"
+            data-nav-label="Prescriptions"
           >
             <FileText size={17} />
             Prescriptions
           </a>
 
-          <a className="nav-item" href="/medicines">
+          <a className="nav-item" href="/medicines" aria-label="Medicine Library" data-nav-label="Medicine Library">
             <Pill size={17} />
             Medicine Library
           </a>
           <div className="nav-section">ADMINISTRATION</div>
-          <a className="nav-item" href="/doctors">
-            <Stethoscope size={17} />
+          <a className="nav-item" href="/doctors" aria-label="Doctors Catalog" data-nav-label="Doctors Catalog">
+            <Settings2 size={17} />
             Doctors Catalog
           </a>
         </nav>

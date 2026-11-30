@@ -401,38 +401,42 @@ async function createNewPatient() {
 
         <nav>
           <div className="nav-section">WORKSPACE</div>
-          <a className="nav-item active">
+          <a className="nav-item active" aria-label="Dashboard" aria-current="page" data-nav-label="Dashboard">
             <LayoutDashboard size={17} /> Dashboard
           </a>
           <a
   className="nav-item"
   href="/appointments"
+  aria-label="Appointments"
+  data-nav-label="Appointments"
 >
   <CalendarDays size={17} /> Appointments
 </a>
-          <a className="nav-item" href="/patients">
+          <a className="nav-item" href="/patients" aria-label="Patients" data-nav-label="Patients">
             <Users size={17} /> Patients
           </a>
-          <a className="nav-item" href="/consultations">
+          <a className="nav-item" href="/consultations" aria-label="Consultations" data-nav-label="Consultations">
             <Stethoscope size={17} /> Consultations
           </a>
 
           <div className="nav-section">CLINICAL</div>
-          <a className="nav-item" href="/treatments">
+          <a className="nav-item" href="/treatments" aria-label="Treatments" data-nav-label="Treatments">
             <Activity size={17} /> Treatments
           </a>
           <a
             className="nav-item"
             href="/prescriptions"
+            aria-label="Prescriptions"
+            data-nav-label="Prescriptions"
           >
             <FileText size={17} /> Prescriptions
           </a>
-          <a className="nav-item" href="/medicines">
+          <a className="nav-item" href="/medicines" aria-label="Medicine Library" data-nav-label="Medicine Library">
             <Pill size={17} /> Medicine Library
           </a>
 
           <div className="nav-section">ADMINISTRATION</div>
-          <a className="nav-item" href="/doctors">
+          <a className="nav-item" href="/doctors" aria-label="Doctors Catalog" data-nav-label="Doctors Catalog">
             <Settings2 size={17} /> Doctors Catalog
           </a>
         </nav>
