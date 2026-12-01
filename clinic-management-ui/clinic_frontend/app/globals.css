@@ -3554,3 +3554,371 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
     -webkit-backdrop-filter: blur(16px) saturate(1.18);
   }
 }
+
+/* Dashboard sidebar: one framed glass surface with always-visible navigation. */
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar {
+  position: fixed;
+  inset: 12px auto 12px 12px;
+  width: 248px;
+  height: calc(100vh - 24px);
+  min-height: 0;
+  overflow: visible;
+  border: 1px solid rgba(255,255,255,.76);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.66), transparent 52%),
+    linear-gradient(120deg, rgba(255,255,255,.26), transparent 44%, rgba(var(--champagne-rgb),.12)),
+    linear-gradient(160deg, rgba(247,241,233,.84), rgba(239,228,214,.78));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.94),
+    inset 1px 0 0 rgba(255,255,255,.44),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.22),
+    0 22px 50px rgba(74,49,47,.16),
+    0 4px 12px rgba(74,49,47,.07);
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .main {
+  width: calc(100% - 272px);
+  margin-left: 272px;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid {
+  gap: 16px;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .brand {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 82px;
+  border-bottom-color: rgba(255,255,255,.54);
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar nav {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 12px 12px 16px;
+  overflow: visible;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-section {
+  height: auto;
+  margin: 15px 8px 7px;
+  color: var(--dim);
+  font-size: 9px;
+  line-height: 1.4;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-section::after,
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item::after {
+  content: none;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 12px);
+  min-width: 0;
+  min-height: 38px;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 7px 6px;
+  padding: 0 12px;
+  overflow: visible;
+  border: 1px solid rgba(255,255,255,.44);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(255,255,255,.32), rgba(255,255,255,.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.1),
+    0 3px 9px rgba(74,49,47,.045);
+  color: var(--rose-brown);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: none;
+  transform-origin: center;
+  z-index: 1;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255,255,255,.5), transparent 48%, rgba(var(--champagne-rgb),.15));
+  opacity: .48;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item.active {
+  border-color: rgba(255,255,255,.9);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.62), transparent 65%),
+    linear-gradient(125deg, rgba(var(--champagne-rgb),.42), rgba(var(--champagne-rgb),.2));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.94),
+    inset 3px 0 0 var(--rose-brown),
+    0 0 0 1px rgba(var(--champagne-rgb),.16),
+    0 7px 16px rgba(133,93,88,.16);
+  color: var(--rose-brown);
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:hover,
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:focus-visible {
+  z-index: 20;
+  border-color: rgba(255,255,255,.96);
+  background: linear-gradient(125deg, rgba(255,255,255,.2), rgba(var(--champagne-rgb),.08));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.3),
+    0 0 0 1px rgba(var(--champagne-rgb),.24),
+    0 12px 24px rgba(74,49,47,.15);
+  color: var(--rose-brown);
+  text-shadow: 0 0 9px rgba(var(--champagne-rgb),.48);
+  transform: scale(1.25);
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:hover::before,
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:focus-visible::before {
+  opacity: 1;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:focus-visible {
+  outline: none;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar-footer {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  border-top-color: rgba(255,255,255,.58);
+  border-radius: 0 0 22px 22px;
+  font-size: 9px;
+  text-align: left;
+}
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar-footer small {
+  display: block;
+}
+
+/* Tighter layouts keep the sidebar labels readable without collapsing navigation. */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar {
+    inset: 10px auto 10px 10px;
+    width: 230px;
+    height: calc(100vh - 20px);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .main {
+    width: calc(100% - 252px);
+    margin-left: 252px;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .brand > div:last-child,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-section,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .sidebar-footer small {
+    display: block;
+    overflow: visible;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .brand {
+    justify-content: flex-start;
+    padding: 18px 14px;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar nav {
+    padding: 12px 10px 16px;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .main {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+@media (max-height: 680px) and (min-width: 761px) {
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .brand {
+    flex-basis: 66px;
+    height: 66px;
+    padding: 10px 12px;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar nav {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-section {
+    margin-top: 8px;
+    margin-bottom: 4px;
+    font-size: 8px;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item {
+    min-height: 34px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar-footer {
+    padding: 10px 12px;
+  }
+}
+
+/* Safe hover magnification: gridded cards get a smaller scale to avoid collision. */
+@media (hover: hover) and (pointer: fine) {
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .queue-actions button,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .secondary-button,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading .primary-button,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .topbar .icon-button,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer button,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .selection,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .segmented button {
+    position: relative;
+    z-index: 2;
+    transform-origin: center;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card:hover {
+    z-index: 4;
+    transform: scale(1.02);
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.62), transparent 62%),
+      linear-gradient(145deg, rgba(133,93,88,.08), rgba(74,49,47,.035)),
+      linear-gradient(145deg, rgba(255,255,255,.28), rgba(248,231,207,.19));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      inset 1px 0 0 rgba(255,255,255,.68),
+      inset 0 -1px 0 rgba(var(--champagne-rgb),.42),
+      0 20px 40px rgba(74,49,47,.2),
+      0 0 0 1px rgba(var(--champagne-rgb),.28);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card:hover {
+    z-index: 4;
+    transform: scale(1.03);
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.62), transparent 62%),
+      linear-gradient(145deg, rgba(133,93,88,.08), rgba(74,49,47,.035)),
+      linear-gradient(145deg, rgba(255,255,255,.28), rgba(248,231,207,.19));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      inset 1px 0 0 rgba(255,255,255,.68),
+      inset 0 -1px 0 rgba(var(--champagne-rgb),.42),
+      0 20px 40px rgba(74,49,47,.2),
+      0 0 0 1px rgba(var(--champagne-rgb),.28);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .queue-actions button:hover:not(:disabled),
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .secondary-button:hover:not(:disabled),
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading .primary-button:hover:not(:disabled),
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .topbar .icon-button:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer button:hover:not(:disabled),
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .selection:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .segmented button:hover {
+    z-index: 8;
+    transform: scale(1.1);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card:hover .eyebrow,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card:hover strong,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card:hover strong,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card:hover small {
+    text-shadow: 0 0 9px rgba(var(--champagne-rgb),.38);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card:hover svg,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card:hover svg,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .queue-actions button:hover svg,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content button:hover svg,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .topbar button:hover svg {
+    filter: drop-shadow(0 0 5px rgba(var(--champagne-rgb),.52));
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel:hover {
+    border-color: rgba(255,255,255,.98);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgba(var(--champagne-rgb),.34),
+      0 24px 48px rgba(74,49,47,.2),
+      0 0 0 1px rgba(var(--champagne-rgb),.2);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading:hover::before {
+    background:
+      linear-gradient(112deg, rgba(255,255,255,.3), rgba(255,255,255,.06) 42%, rgba(var(--champagne-rgb),.14)),
+      radial-gradient(ellipse at 18% 0%, rgba(255,255,255,.48), transparent 54%),
+      linear-gradient(180deg, rgba(255,255,255,.08), rgba(var(--champagne-rgb),.08));
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .queue-actions button:hover:not(:disabled),
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .secondary-button:hover:not(:disabled),
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .page-heading .primary-button:hover:not(:disabled),
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .topbar .icon-button:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer button:hover:not(:disabled),
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .selection:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .segmented button:hover {
+    border-color: rgba(255,255,255,.98);
+    background: linear-gradient(140deg, rgba(255,255,255,.62), rgba(var(--champagne-rgb),.28));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 -1px 0 rgba(var(--champagne-rgb),.3),
+      0 11px 23px rgba(74,49,47,.15),
+      0 0 0 1px rgba(var(--champagne-rgb),.2);
+    color: var(--rose-brown);
+    text-shadow: 0 0 8px rgba(var(--champagne-rgb),.34);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .selection:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .segmented button:hover {
+    background: linear-gradient(140deg, rgba(255,255,255,.4), rgba(var(--champagne-rgb),.18));
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel:hover .queue-row:hover .mono-chip,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .mono-chip:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel:hover .queue-row:hover .queue-number,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .queue-number:hover {
+    position: relative;
+    z-index: 3;
+    transform: scale(1.1);
+    border-color: rgba(255,255,255,.98);
+    box-shadow: 0 0 0 1px rgba(var(--champagne-rgb),.2), 0 5px 13px rgba(74,49,47,.1);
+    text-shadow: 0 0 8px rgba(var(--champagne-rgb),.38);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .mono-chip:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel .queue-number:hover {
+    background: linear-gradient(140deg, rgba(255,255,255,.34), rgba(var(--champagne-rgb),.16));
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content > .panel:hover .queue-row:hover .status {
+    border-color: rgba(255,255,255,.96);
+    box-shadow: 0 0 0 1px rgba(var(--champagne-rgb),.18), 0 4px 10px rgba(74,49,47,.08);
+    text-shadow: 0 0 7px rgba(var(--champagne-rgb),.32);
+  }
+}
+
+/* Keyboard and touch retain the glass feedback without relying on hover. */
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:focus-visible,
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card:focus-visible,
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card:focus-visible,
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content button:focus-visible,
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .topbar button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), 0 8px 20px rgba(74,49,47,.14);
+}
+@media (hover: none), (pointer: coarse) {
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:hover {
+    transform: none;
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:active {
+    transform: scale(1.04);
+  }
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:active,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card:active,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card:active,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content button:active,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .topbar button:active,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .selection:active {
+    border-color: rgba(255,255,255,.96);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 -1px 0 rgba(var(--champagne-rgb),.28),
+      0 8px 18px rgba(74,49,47,.14);
+    filter: drop-shadow(0 0 5px rgba(var(--champagne-rgb),.2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .sidebar .nav-item:focus-visible,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .stats-grid .stat-card:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .module-grid .module-card:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .queue-actions button:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content button:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .topbar button:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer button:hover,
+  .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .selection:hover {
+    transform: none;
+  }
+}
