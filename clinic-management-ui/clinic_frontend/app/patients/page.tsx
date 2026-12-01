@@ -2,17 +2,22 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  Activity,
   ArrowLeft,
   CalendarDays,
   CheckCircle2,
   Clock3,
   FileText,
+  LayoutDashboard,
   Pencil,
+  Pill,
   RefreshCw,
   Trash2,
   Search,
+  Settings2,
   Stethoscope,
   UserPlus,
+  Users,
   X
 } from "lucide-react";
 
@@ -559,6 +564,32 @@ export default function PatientsPage() {
 
   return (
     <main className="appointments-page">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-mark">A</div>
+          <div>
+            <strong>Dr. ADNAN&apos;S CLINIC</strong>
+            <span>LOCAL CLINIC MANAGEMENT</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation">
+          <div className="nav-section">WORKSPACE</div>
+          <a className="nav-item" href="/" aria-label="Dashboard" data-nav-label="Dashboard"><LayoutDashboard size={17} /> Dashboard</a>
+          <a className="nav-item" href="/appointments" aria-label="Appointments" data-nav-label="Appointments"><CalendarDays size={17} /> Appointments</a>
+          <a className="nav-item active" href="/patients" aria-label="Patients" aria-current="page" data-nav-label="Patients"><Users size={17} /> Patients</a>
+          <a className="nav-item" href="/consultations" aria-label="Consultations" data-nav-label="Consultations"><Stethoscope size={17} /> Consultations</a>
+          <div className="nav-section">CLINICAL</div>
+          <a className="nav-item" href="/treatments" aria-label="Treatments" data-nav-label="Treatments"><Activity size={17} /> Treatments</a>
+          <a className="nav-item" href="/prescriptions" aria-label="Prescriptions" data-nav-label="Prescriptions"><FileText size={17} /> Prescriptions</a>
+          <a className="nav-item" href="/medicines" aria-label="Medicine Library" data-nav-label="Medicine Library"><Pill size={17} /> Medicine Library</a>
+          <div className="nav-section">ADMINISTRATION</div>
+          <a className="nav-item" href="/doctors" aria-label="Doctors Catalog" data-nav-label="Doctors Catalog"><Settings2 size={17} /> Doctors Catalog</a>
+        </nav>
+        <div className="sidebar-footer">
+          <span className="online-dot" /> FastAPI · SQLite online
+          <small>Local network application</small>
+        </div>
+      </aside>
 
       <section className="appointments-page-inner">
 

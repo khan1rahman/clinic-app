@@ -21,6 +21,11 @@
   --red: #9C5F59;
   --surface-glass: rgba(255, 255, 255, 0.84);
   --surface-glass-strong: rgba(255, 255, 255, 0.94);
+  --liquid-glass-wash: rgba(255, 255, 255, 0.24);
+  --liquid-glass-highlight: rgba(255, 255, 255, 0.5);
+  --liquid-glass-edge: rgba(255, 255, 255, 0.66);
+  --liquid-glass-shadow: 0 18px 38px rgba(74, 49, 47, 0.13);
+  --liquid-glass-hover-shadow: 0 22px 42px rgba(74, 49, 47, 0.18);
   --line-glass: rgba(133, 93, 88, 0.20);
   --gold-highlight: rgba(var(--champagne-rgb), 0.22);
   --shadow-soft: 0 8px 24px rgba(74, 49, 47, 0.07);
@@ -2123,6 +2128,253 @@ textarea:focus-visible {
   }
 }
 
+/* Shared navigation panel for every route, including standalone work pages. */
+.app-shell .sidebar,
+.appointments-page .sidebar {
+  position: fixed;
+  inset: 12px auto 12px 12px;
+  width: 248px;
+  height: calc(100vh - 24px);
+  min-height: 0;
+  overflow: visible;
+  border: 1px solid rgba(255,255,255,.76);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.66), transparent 52%),
+    linear-gradient(120deg, rgba(255,255,255,.26), transparent 44%, rgba(var(--champagne-rgb),.12)),
+    linear-gradient(160deg, rgba(247,241,233,.84), rgba(239,228,214,.78));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.94),
+    inset 1px 0 0 rgba(255,255,255,.44),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.22),
+    0 22px 50px rgba(74,49,47,.16),
+    0 4px 12px rgba(74,49,47,.07);
+}
+.app-shell .main {
+  width: calc(100% - 272px);
+  margin-left: 272px;
+}
+.appointments-page:has(> .sidebar) {
+  padding-left: 272px;
+}
+.app-shell .sidebar .brand,
+.appointments-page .sidebar .brand {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 82px;
+  border-bottom-color: rgba(255,255,255,.54);
+}
+.app-shell .sidebar nav,
+.appointments-page .sidebar nav {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 12px 12px 16px;
+  overflow: visible;
+}
+.app-shell .sidebar .nav-section,
+.appointments-page .sidebar .nav-section {
+  height: auto;
+  margin: 15px 8px 7px;
+  color: var(--dim);
+  font-size: 9px;
+  line-height: 1.4;
+}
+.app-shell .sidebar .nav-section::after,
+.appointments-page .sidebar .nav-section::after,
+.app-shell .sidebar .nav-item::after,
+.appointments-page .sidebar .nav-item::after {
+  content: none;
+}
+.app-shell .sidebar .nav-item,
+.appointments-page .sidebar .nav-item {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 12px);
+  min-width: 0;
+  min-height: 38px;
+  justify-content: flex-start;
+  gap: 10px;
+  margin: 7px 6px;
+  padding: 0 12px;
+  overflow: visible;
+  border: 1px solid rgba(255,255,255,.44);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(255,255,255,.32), rgba(255,255,255,.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.1),
+    0 3px 9px rgba(74,49,47,.045);
+  color: var(--rose-brown);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transform-origin: center;
+}
+.app-shell .sidebar .nav-item svg,
+.appointments-page .sidebar .nav-item svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+}
+.app-shell .sidebar .nav-item.active,
+.appointments-page .sidebar .nav-item.active {
+  border-color: rgba(255,255,255,.9);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.62), transparent 65%),
+    linear-gradient(125deg, rgba(var(--champagne-rgb),.42), rgba(var(--champagne-rgb),.2));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.94),
+    inset 3px 0 0 var(--rose-brown),
+    0 0 0 1px rgba(var(--champagne-rgb),.16),
+    0 7px 16px rgba(133,93,88,.16);
+  color: var(--rose-brown);
+}
+.app-shell .sidebar .nav-item:hover,
+.app-shell .sidebar .nav-item:focus-visible,
+.appointments-page .sidebar .nav-item:hover,
+.appointments-page .sidebar .nav-item:focus-visible {
+  z-index: 20;
+  border-color: rgba(255,255,255,.96);
+  background: linear-gradient(125deg, rgba(255,255,255,.2), rgba(var(--champagne-rgb),.08));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.3),
+    0 0 0 1px rgba(var(--champagne-rgb),.24),
+    0 12px 24px rgba(74,49,47,.15);
+  color: var(--rose-brown);
+  text-shadow: 0 0 9px rgba(var(--champagne-rgb),.48);
+}
+.app-shell .sidebar .nav-item:focus-visible,
+.appointments-page .sidebar .nav-item:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), 0 8px 20px rgba(74,49,47,.14);
+}
+.app-shell .sidebar-footer,
+.appointments-page .sidebar-footer {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  border-top-color: rgba(255,255,255,.58);
+  border-radius: 0 0 22px 22px;
+  font-size: 9px;
+  text-align: left;
+}
+.app-shell .sidebar-footer small,
+.appointments-page .sidebar-footer small {
+  display: block;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .app-shell .sidebar,
+  .appointments-page .sidebar {
+    backdrop-filter: blur(18px) saturate(1.1);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .app-shell .sidebar,
+  .appointments-page .sidebar {
+    inset: 10px auto 10px 10px;
+    width: 230px;
+    height: calc(100vh - 20px);
+  }
+  .app-shell .main {
+    width: calc(100% - 252px);
+    margin-left: 252px;
+  }
+  .appointments-page:has(> .sidebar) {
+    padding-left: 252px;
+  }
+  .app-shell .sidebar .brand > div:last-child,
+  .app-shell .sidebar .nav-section,
+  .app-shell .sidebar-footer small,
+  .appointments-page .sidebar .brand > div:last-child,
+  .appointments-page .sidebar .nav-section,
+  .appointments-page .sidebar-footer small {
+    display: block;
+    overflow: visible;
+  }
+  .app-shell .sidebar .brand,
+  .appointments-page .sidebar .brand {
+    justify-content: flex-start;
+    padding: 18px 14px;
+  }
+  .app-shell .sidebar nav,
+  .appointments-page .sidebar nav {
+    padding: 12px 10px 16px;
+  }
+  .app-shell .sidebar .nav-item,
+  .appointments-page .sidebar .nav-item {
+    font-size: 10px;
+  }
+}
+@media (max-height: 680px) and (min-width: 761px) {
+  .app-shell .sidebar .brand,
+  .appointments-page .sidebar .brand {
+    flex-basis: 66px;
+    height: 66px;
+    padding: 10px 12px;
+  }
+  .app-shell .sidebar nav,
+  .appointments-page .sidebar nav {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+  .app-shell .sidebar .nav-section,
+  .appointments-page .sidebar .nav-section {
+    margin-top: 8px;
+    margin-bottom: 4px;
+    font-size: 8px;
+  }
+  .app-shell .sidebar .nav-item,
+  .appointments-page .sidebar .nav-item {
+    min-height: 34px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  .app-shell .sidebar-footer,
+  .appointments-page .sidebar-footer {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .main {
+    width: 100%;
+    margin-left: 0;
+  }
+  .appointments-page:has(> .sidebar) {
+    padding-left: 0;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .app-shell .sidebar .nav-item:hover,
+  .appointments-page .sidebar .nav-item:hover {
+    transform: none;
+  }
+  .app-shell .sidebar .nav-item:active,
+  .appointments-page .sidebar .nav-item:active {
+    transform: scale(1.04);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .app-shell .sidebar .nav-item:hover,
+  .app-shell .sidebar .nav-item:focus-visible,
+  .appointments-page .sidebar .nav-item:hover,
+  .appointments-page .sidebar .nav-item:focus-visible {
+    z-index: 20;
+    transform: scale(1.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .sidebar .nav-item:hover,
+  .app-shell .sidebar .nav-item:focus-visible,
+  .appointments-page .sidebar .nav-item:hover,
+  .appointments-page .sidebar .nav-item:focus-visible {
+    transform: none;
+  }
+}
+
 /* =========================================================
    PHASES 2–5 — ROUTE POLISH ON THE EXISTING PAGE SHELLS
    Styling only: preserves each route's markup and workflow.
@@ -3036,8 +3288,8 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
 }
 @supports (backdrop-filter: blur(1px)) {
   .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .content::before {
-    backdrop-filter: blur(24px) saturate(1.12);
-    -webkit-backdrop-filter: blur(24px) saturate(1.12);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
@@ -3048,10 +3300,27 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
     radial-gradient(ellipse at 82% 0%, rgba(255,255,255,.5), transparent 38rem),
     linear-gradient(145deg, #F7F1E9, #F2E9DE);
 }
+.app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) {
+  background-image:
+    linear-gradient(145deg, rgba(247,241,233,.4), rgba(242,233,222,.5)),
+    url("/images/dashboard-background.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
 .app-shell .sidebar {
-  border-right-color: rgba(255,255,255,.62);
-  background: linear-gradient(165deg, rgba(247,241,233,.96), rgba(242,233,222,.94));
-  box-shadow: 8px 0 28px rgba(74,49,47,.055), inset -1px 0 0 rgba(255,255,255,.7);
+  border-right-color: rgba(255,255,255,.76);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.66), transparent 52%),
+    linear-gradient(120deg, rgba(255,255,255,.26), transparent 44%, rgba(var(--champagne-rgb),.12)),
+    linear-gradient(160deg, rgba(247,241,233,.84), rgba(239,228,214,.78));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.94),
+    inset 1px 0 0 rgba(255,255,255,.44),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.22),
+    0 22px 50px rgba(74,49,47,.16),
+    0 4px 12px rgba(74,49,47,.07);
 }
 .app-shell .topbar {
   border-bottom-color: rgba(255,255,255,.64);
@@ -3919,6 +4188,381 @@ table tbody tr:hover { background: rgba(245,238,228,.62); }
   .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .topbar button:hover,
   .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer button:hover,
   .app-shell:has(.sidebar .nav-item.active[data-nav-label="Dashboard"]) .drawer .selection:hover {
+    transform: none;
+  }
+}
+
+/* Carry the landing page's glass material and interactions to matching route components. */
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .content > .page-heading,
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .appointments-header,
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .appointments-toolbar,
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .main [class*="topline"] {
+  border: 1px solid var(--liquid-glass-edge);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 12% 0%, var(--liquid-glass-highlight), transparent 54%),
+    linear-gradient(130deg, rgba(133,93,88,.08), rgba(var(--champagne-rgb),.12)),
+    linear-gradient(145deg, rgba(255,255,255,.42), rgba(250,239,225,.28));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.18),
+    var(--liquid-glass-shadow);
+}
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .content > .page-heading,
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .main [class*="topline"] {
+  padding: 18px 20px;
+}
+
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+  .panel,
+  .appointments-panel,
+  .appointment-detail-card,
+  .stat,
+  .clinical-card,
+  .consultation-editor,
+  .clinical-history-panel,
+  .consultation-field,
+  .rx-editor,
+  .rx-history,
+  .rx-selection,
+  .clinical-fields,
+  .appointment-summary-card,
+  .appointment-status-toolbar,
+  .patient-expanded-detail,
+  .patient-info-card,
+  .patient-summary-card,
+  .patient-history-section,
+  .patient-visit-card,
+  .patient-history-row,
+  .medicine-card,
+  .rx-modal-medicine,
+  .rx-modal-metadata > div,
+  .rx-edit-medicine,
+  .patient-modal,
+  .rx-detail-modal,
+  .drawer
+),
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .main :is(
+  [class*="panel"]:not([class*="header"]):not([class*="footer"]),
+  [class*="card"],
+  [class*="stat"]:not([class*="stats"]):not([class*="Selected"]),
+  [class*="modal"]:not([class*="overlay"])
+) {
+  border-color: var(--liquid-glass-edge);
+  background-color: var(--liquid-glass-wash);
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.42), transparent 48%),
+    linear-gradient(135deg, rgba(133,93,88,.08), rgba(74,49,47,.04)),
+    linear-gradient(145deg, rgba(255,255,255,.38), rgba(250,239,225,.24));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.84),
+    inset 0 -1px 0 rgba(var(--champagne-rgb),.16),
+    var(--liquid-glass-shadow);
+}
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+  .stats-grid .stat-card,
+  .module-grid .module-card,
+  .appointment-summary-card,
+  .appointment-detail-card,
+  .patient-info-card,
+  .patient-summary-card,
+  .patient-visit-card,
+  .patient-history-row,
+  .medicine-card,
+  .rx-modal-medicine,
+  .rx-edit-medicine
+),
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .main [class*="card"],
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .main [class*="stat"]:not([class*="stats"]):not([class*="Selected"]) {
+  transition:
+    border-color var(--motion-standard) ease,
+    background-color var(--motion-standard) ease,
+    box-shadow var(--motion-standard) ease,
+    transform var(--motion-standard) ease;
+}
+
+/* Dense table rows use a lifted rim rather than a scale that could cover neighbors. */
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+  .appointment-table-row,
+  .patients-table-row,
+  .consultation-layout .queue-row,
+  .visit-history-row,
+  .appointment-status-table tbody tr,
+  .history-list .history-item
+) {
+  background-color: rgba(255,255,255,.14);
+  transition: background-color var(--motion-standard) ease, box-shadow var(--motion-standard) ease, border-color var(--motion-standard) ease;
+}
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+  .appointment-table-row:hover,
+  .patients-table-row:hover,
+  .consultation-layout .queue-row:hover,
+  .visit-history-row:hover,
+  .appointment-status-table tbody tr:hover,
+  .history-list .history-item:hover
+) {
+  background-color: rgba(var(--champagne-rgb),.14);
+  box-shadow: inset 3px 0 0 rgba(var(--champagne-rgb),.76), 0 6px 15px rgba(74,49,47,.07);
+}
+
+/* Glass response for controls; labels and icons keep their full opacity. */
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+  .primary-button,
+  .secondary-button,
+  .icon-button,
+  .appointment-main-button,
+  .appointment-refresh-button,
+  .appointment-action-button:not(.appointment-cancel-button),
+  .appointment-update-button,
+  .appointment-new-button,
+  .appointment-row-actions button:not(.appointment-cancel-button),
+  .row-action,
+  .patient-form-actions button,
+  .pagination-button
+),
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .main :is(
+  [class*="primaryButton"],
+  [class*="secondaryButton"],
+  [class*="rowAction"],
+  [class*="iconButton"]
+) {
+  border-color: rgba(255,255,255,.68);
+  background: linear-gradient(145deg, rgba(255,255,255,.64), rgba(var(--champagne-rgb),.3));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.94), 0 5px 13px rgba(74,49,47,.09);
+  transition: border-color var(--motion-standard) ease, background var(--motion-standard) ease, box-shadow var(--motion-standard) ease, transform var(--motion-standard) ease;
+}
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+  .appointment-tabs button,
+  .treatments-page .tab-button,
+  .rx-edit-frequency button
+) {
+  transition: border-color var(--motion-standard) ease, background var(--motion-standard) ease, box-shadow var(--motion-standard) ease, transform var(--motion-standard) ease;
+}
+
+/* Warm glass rim, ambient shadow, and small collision-safe magnification. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .stats-grid .stat-card:hover,
+    .module-grid .module-card:hover,
+    .appointment-summary-card:hover,
+    .appointment-detail-card:hover,
+    .patient-info-card:hover,
+    .patient-summary-card:hover,
+    .patient-visit-card:hover,
+    .patient-history-row:hover,
+    .medicine-card:hover,
+    .rx-modal-medicine:hover,
+    .rx-edit-medicine:hover
+  ),
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .main :is(
+    [class*="card"]:hover,
+    [class*="stat"]:not([class*="stats"]):not([class*="Selected"]):hover
+  ) {
+    position: relative;
+    z-index: 8;
+    border-color: rgba(var(--champagne-rgb),.82);
+    background-color: rgba(255,255,255,.14);
+    background-image:
+      radial-gradient(ellipse at 10% 0%, rgba(255,255,255,.62), transparent 54%),
+      linear-gradient(135deg, rgba(133,93,88,.055), rgba(74,49,47,.025)),
+      linear-gradient(145deg, rgba(255,255,255,.24), rgba(250,239,225,.15));
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 -1px 0 rgba(var(--champagne-rgb),.34),
+      var(--liquid-glass-hover-shadow),
+      0 0 0 1px rgba(var(--champagne-rgb),.2);
+    transform: scale(1.02);
+  }
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .primary-button:hover:not(:disabled),
+    .secondary-button:hover:not(:disabled),
+    .icon-button:hover:not(:disabled),
+    .appointment-main-button:hover,
+    .appointment-refresh-button:hover:not(:disabled),
+    .appointment-action-button:hover:not(:disabled),
+    .appointment-update-button:hover,
+    .appointment-new-button:hover,
+    .appointment-row-actions button:hover:not(:disabled),
+    .row-action:hover:not(:disabled),
+    .patient-form-actions button:hover:not(:disabled),
+    .pagination-button:hover:not(:disabled)
+  ),
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) .main :is(
+    [class*="primaryButton"]:hover:not(:disabled),
+    [class*="secondaryButton"]:hover:not(:disabled),
+    [class*="rowAction"]:hover:not(:disabled),
+    [class*="iconButton"]:hover:not(:disabled)
+  ) {
+    position: relative;
+    z-index: 10;
+    border-color: rgba(255,255,255,.98);
+    background: linear-gradient(140deg, rgba(255,255,255,.44), rgba(var(--champagne-rgb),.2));
+    box-shadow: inset 0 1px 0 #fff, 0 10px 22px rgba(74,49,47,.14), 0 0 0 1px rgba(var(--champagne-rgb),.18);
+    color: var(--rose-brown);
+    text-shadow: 0 0 8px rgba(var(--champagne-rgb),.32);
+    transform: scale(1.08);
+  }
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .appointment-tabs button:hover,
+    .treatments-page .tab-button:hover,
+    .rx-edit-frequency button:hover
+  ) {
+    z-index: 4;
+    border-color: rgba(var(--champagne-rgb),.64);
+    box-shadow: 0 5px 13px rgba(74,49,47,.1);
+    transform: scale(1.04);
+  }
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .mono-chip,
+    .status,
+    .appointment-status,
+    .queue-status,
+    .patient-status,
+    .visit-type,
+    .record-count,
+    .editor-badge,
+    .draft-badge,
+    .private-badge
+  ):hover {
+    position: relative;
+    z-index: 5;
+    border-color: rgba(255,255,255,.96);
+    box-shadow: 0 0 0 1px rgba(var(--champagne-rgb),.2), 0 5px 12px rgba(74,49,47,.1);
+    text-shadow: 0 0 8px rgba(var(--champagne-rgb),.38);
+    transform: scale(1.08);
+  }
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .content > .panel:hover,
+    .appointments-panel:hover,
+    .clinical-card:hover,
+    .consultation-editor:hover,
+    .rx-editor:hover,
+    .rx-history:hover,
+    .appointment-status-toolbar:hover
+  ) {
+    border-color: rgba(255,255,255,.96);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(var(--champagne-rgb),.28), var(--liquid-glass-hover-shadow);
+  }
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .stats-grid .stat-card:hover .eyebrow,
+    .stats-grid .stat-card:hover strong,
+    .module-grid .module-card:hover strong,
+    .module-grid .module-card:hover small,
+    .patient-info-card:hover strong,
+    .appointment-summary-card:hover strong,
+    .clinical-card:hover h2,
+    .consultation-editor:hover h2
+  ) {
+    text-shadow: 0 0 9px rgba(var(--champagne-rgb),.38);
+  }
+}
+
+/* Focus and touch feedback mirrors the hover lighting without trapping controls. */
+:is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+  .primary-button,
+  .secondary-button,
+  .icon-button,
+  .appointment-main-button,
+  .appointment-refresh-button,
+  .appointment-action-button,
+  .appointment-update-button,
+  .appointment-new-button,
+  .appointment-row-actions button,
+  .row-action,
+  .patients-table-row,
+  .module-card,
+  .pagination-button
+):focus-visible {
+  outline: none;
+  border-color: rgba(var(--champagne-rgb),.82);
+  box-shadow: var(--focus-ring), 0 7px 18px rgba(74,49,47,.12);
+}
+@media (hover: none), (pointer: coarse) {
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .stats-grid .stat-card:active,
+    .module-grid .module-card:active,
+    .appointment-summary-card:active,
+    .patient-visit-card:active,
+    .patient-history-row:active,
+    .medicine-card:active,
+    .rx-modal-medicine:active
+  ) {
+    border-color: rgba(255,255,255,.96);
+    box-shadow: inset 0 1px 0 #fff, 0 8px 18px rgba(74,49,47,.14);
+    transform: scale(1.015);
+  }
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .primary-button:active,
+    .secondary-button:active,
+    .icon-button:active,
+    .appointment-main-button:active,
+    .appointment-refresh-button:active,
+    .appointment-action-button:active,
+    .appointment-update-button:active,
+    .appointment-new-button:active,
+    .appointment-row-actions button:active,
+    .row-action:active
+  ) {
+    box-shadow: var(--focus-ring), 0 6px 14px rgba(74,49,47,.12);
+    transform: scale(1.04);
+  }
+}
+@supports (backdrop-filter: blur(1px)) {
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .content > .page-heading,
+    .appointments-header,
+    .appointments-toolbar,
+    .appointments-panel,
+    .panel,
+    .appointment-summary-card,
+    .clinical-card,
+    .consultation-editor,
+    .patient-info-card,
+    .patient-summary-card,
+    .patient-visit-card,
+    .rx-editor,
+    .rx-history,
+    .patient-modal,
+    .rx-detail-modal,
+    .drawer
+  ) {
+    backdrop-filter: blur(18px) saturate(1.1);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.app-shell:not(:has(.sidebar .nav-item.active[data-nav-label="Dashboard"])), .appointments-page) :is(
+    .stats-grid .stat-card:hover,
+    .module-grid .module-card:hover,
+    .appointment-summary-card:hover,
+    .appointment-detail-card:hover,
+    .patient-info-card:hover,
+    .patient-summary-card:hover,
+    .patient-visit-card:hover,
+    .patient-history-row:hover,
+    .medicine-card:hover,
+    .rx-modal-medicine:hover,
+    .rx-edit-medicine:hover,
+    .primary-button:hover,
+    .secondary-button:hover,
+    .icon-button:hover,
+    .appointment-main-button:hover,
+    .appointment-refresh-button:hover,
+    .appointment-action-button:hover,
+    .appointment-update-button:hover,
+    .appointment-new-button:hover,
+    .appointment-row-actions button:hover,
+    .row-action:hover,
+    .appointment-tabs button:hover,
+    .tab-button:hover,
+    .rx-edit-frequency button:hover,
+    .mono-chip:hover,
+    .status:hover,
+    .appointment-status:hover,
+    .queue-status:hover,
+    .patient-status:hover,
+    .visit-type:hover
+  ) {
     transform: none;
   }
 }
