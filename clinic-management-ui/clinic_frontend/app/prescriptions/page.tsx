@@ -661,7 +661,7 @@ export default function PrescriptionsPage() {
 
     setSaving(true);
     try {
-      await request<Prescription>(`/prescriptions/${selectedPrescription.prescription_id}`, {
+      const updatedPrescription = await request<Prescription>(`/prescriptions/${selectedPrescription.prescription_id}`, {
         method: "PUT",
         body: JSON.stringify({
           prescription_date: combineDateWithExistingTime(
@@ -675,6 +675,7 @@ export default function PrescriptionsPage() {
       });
 
       const savedRows: PrescriptionEditRow[] = [];
+      const savedItemRecords: PrescriptionItem[] = [];
       for (let index = 0; index < editDraft.rows.length; index++) {
         const row = editDraft.rows[index];
         const payload = {
@@ -694,10 +695,11 @@ export default function PrescriptionsPage() {
         };
 
         if (row.prescription_item_id) {
-          await request<PrescriptionItem>(`/prescription-items/${row.prescription_item_id}`, {
+          const updatedItem = await request<PrescriptionItem>(`/prescription-items/${row.prescription_item_id}`, {
             method: "PUT",
             body: JSON.stringify(payload),
           });
+          savedItemRecords.push(updatedItem);
           savedRows.push({ ...row, localId: row.prescription_item_id });
         } else {
           const createdItem = await request<PrescriptionItem>("/prescription-items", {
@@ -731,6 +733,7 @@ export default function PrescriptionsPage() {
                 }
               : current
           );
+          savedItemRecords.push(createdItem);
         }
       }
 
@@ -748,7 +751,28 @@ export default function PrescriptionsPage() {
         });
       }
 
-      await refreshPrescriptionRecords();
+      const removedItemIds = new Set(
+        removedItems.map((item) => item.prescription_item_id)
+      );
+      const savedItemIds = new Set(
+        savedItemRecords.map((item) => item.prescription_item_id)
+      );
+      setPrescriptions((current) =>
+        current.map((prescription) =>
+          prescription.prescription_id === updatedPrescription.prescription_id
+            ? updatedPrescription
+            : prescription
+        )
+      );
+      setItems((current) => [
+        ...current.filter(
+          (item) =>
+            item.prescription_id !== selectedPrescription.prescription_id ||
+            (!removedItemIds.has(item.prescription_item_id) &&
+              !savedItemIds.has(item.prescription_item_id))
+        ),
+        ...savedItemRecords,
+      ]);
       setEditDraft({ ...editDraft, rows: savedRows });
       setIsEditingPrescription(false);
       setEditHasChanges(false);
@@ -1878,7 +1902,7 @@ export default function PrescriptionsPage() {
             </header>
 
             <div className="rx-modal-body">
-              {error && (
+              {error && !isEditingPrescription && (
                 <div className="rx-edit-message error" role="alert">
                   {error}
                 </div>
@@ -1927,9 +1951,6 @@ export default function PrescriptionsPage() {
                         <div className="eyebrow">MEDICINES</div>
                         <h3>Prescription items</h3>
                       </div>
-                      <button type="button" className="secondary-button" onClick={addEditMedicine} disabled={saving}>
-                        <Plus size={15} /> Add medicine
-                      </button>
                     </div>
 
                     {editDraft.rows.map((row, index) => {
@@ -2021,6 +2042,14 @@ export default function PrescriptionsPage() {
                         </article>
                       );
                     })}
+                    <button
+                      type="button"
+                      className="secondary-button rx-edit-add-medicine"
+                      onClick={addEditMedicine}
+                      disabled={saving}
+                    >
+                      <Plus size={15} /> Add medicine
+                    </button>
                   </section>
 
                   <label className="rx-edit-wide-field">
@@ -2162,6 +2191,11 @@ export default function PrescriptionsPage() {
             </div>
 
             <footer className="rx-modal-footer">
+              {isEditingPrescription && error && (
+                <div className="rx-edit-message error rx-save-error" role="alert">
+                  {error}
+                </div>
+              )}
               {isEditingPrescription ? (
                 <>
                   <button type="button" className="secondary-button" onClick={cancelPrescriptionEdit} disabled={saving}>Cancel</button>

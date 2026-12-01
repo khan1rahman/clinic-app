@@ -1,3 +1,5 @@
+from datetime import date, datetime
+
 from fastapi import APIRouter, HTTPException
 
 from database import get_db
@@ -258,7 +260,14 @@ def update_prescription(
         for field, value in update_data.items():
             if field in allowed_fields:
                 fields.append(f"{field} = ?")
-                values.append(value)
+                # Bind dates as ISO strings explicitly. sqlite3's implicit
+                # date/datetime adapters are deprecated and may be unavailable
+                # in newer Python runtimes.
+                values.append(
+                    value.isoformat()
+                    if isinstance(value, (date, datetime))
+                    else value
+                )
 
         if not fields:
             raise HTTPException(
