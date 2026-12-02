@@ -70,3 +70,6 @@ out/
 
 # Archive files
 *.zip
+
+# Runtime SQLite data copied from the image seed on first start
+/data/

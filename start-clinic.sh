@@ -1,6 +1,19 @@
 #!/bin/bash
 set -euo pipefail
 
+database_path="${CLINIC_DATABASE_PATH:-/app/database/clinic.db}"
+database_seed="/app/database-seed/clinic.db"
+
+if [[ ! -e "$database_path" ]]; then
+  mkdir -p "$(dirname "$database_path")"
+  cp -n "$database_seed" "$database_path"
+fi
+
+if [[ ! -s "$database_path" ]]; then
+  echo "Clinic database is missing or empty at $database_path; refusing to create or overwrite it." >&2
+  exit 1
+fi
+
 /opt/venv/bin/uvicorn main:app --app-dir /app/backend --host 127.0.0.1 --port 8000 &
 backend_pid=$!
 

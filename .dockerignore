@@ -5,5 +5,6 @@
 **/__pycache__
 **/*.py[cod]
 **/*.log
+data
 backup
 medicine_catalogue_implementation

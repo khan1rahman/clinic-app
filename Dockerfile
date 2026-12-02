@@ -26,10 +26,12 @@ ARG API_INTERNAL_URL=http://127.0.0.1:8000
 ENV API_INTERNAL_URL=${API_INTERNAL_URL} \
     NODE_ENV=production
 RUN npm run build
+RUN chown -R node:node /app/clinic-management-ui/clinic_frontend/.next
 
 WORKDIR /app
-COPY database/ ./database/
+COPY database/clinic.db /app/database-seed/clinic.db
 COPY start-clinic.sh /usr/local/bin/start-clinic.sh
 
 EXPOSE 3000
+USER node
 ENTRYPOINT ["tini", "-g", "--", "/bin/bash", "/usr/local/bin/start-clinic.sh"]

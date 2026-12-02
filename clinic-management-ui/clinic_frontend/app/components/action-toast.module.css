@@ -14,13 +14,15 @@
   display: flex;
   align-items: flex-start;
   gap: 13px;
-  border: 1px solid #9bd1ad;
-  border-left: 7px solid #21804c;
+  border: 1px solid rgba(79, 128, 104, 0.34);
+  border-left: 4px solid var(--green);
   border-radius: 12px;
   padding: 17px 15px;
-  background: #f0fff4;
-  color: #173c27;
-  box-shadow: 0 12px 34px #14281d36;
+  background: var(--surface-glass-strong);
+  color: var(--text);
+  box-shadow: var(--shadow-raised);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   pointer-events: auto;
   animation: toastEnter 180ms ease-out;
 }
@@ -28,7 +30,7 @@
 .icon {
   flex: 0 0 auto;
   margin-top: 1px;
-  color: #21804c;
+  color: var(--green);
 }
 
 .copy {
@@ -40,14 +42,14 @@
 }
 
 .copy strong {
-  color: #173c27;
+  color: var(--text);
   font-size: 16px;
   font-weight: 800;
   line-height: 1.25;
 }
 
 .copy span {
-  color: #315c40;
+  color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -62,13 +64,13 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #52725c;
+  color: var(--muted);
   cursor: pointer;
 }
 
 .dismiss:hover {
-  background: #dff5e5;
-  color: #173c27;
+  background: var(--green-soft);
+  color: var(--green);
 }
 
 @keyframes toastEnter {
