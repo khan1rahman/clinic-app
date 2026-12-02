@@ -1,6 +1,11 @@
 import sqlite3
+import os
+from pathlib import Path
 
-DATABASE_PATH = r"D:\ClinicApp\ClinicApp\database\clinic.db"
+DATABASE_PATH = os.environ.get(
+    "CLINIC_DATABASE_PATH",
+    str(Path(__file__).resolve().parent.parent / "database" / "clinic.db"),
+)
 
 
 def get_db():

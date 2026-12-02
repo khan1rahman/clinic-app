@@ -1,35 +1,37 @@
 import type { NextConfig } from "next";
 
+const apiInternalUrl = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8000";
+
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
         source: "/api/appointments/:id",
-        destination: "http://127.0.0.1:8000/appointments/:id"
+        destination: `${apiInternalUrl}/appointments/:id`
       },
       {
         source: "/api/visits/:id",
-        destination: "http://127.0.0.1:8000/visits/:id"
+        destination: `${apiInternalUrl}/visits/:id`
       },
       {
         source: "/api/measurements/:id",
-        destination: "http://127.0.0.1:8000/measurements/:id"
+        destination: `${apiInternalUrl}/measurements/:id`
       },
       {
         source: "/api/habits/:id",
-        destination: "http://127.0.0.1:8000/habits/:id"
+        destination: `${apiInternalUrl}/habits/:id`
       },
       {
         source: "/api/personal-history/:id",
-        destination: "http://127.0.0.1:8000/personal-history/:id"
+        destination: `${apiInternalUrl}/personal-history/:id`
       },
       {
         source: "/api/allergies/:id",
-        destination: "http://127.0.0.1:8000/allergies/:id"
+        destination: `${apiInternalUrl}/allergies/:id`
       },
       {
         source: "/api/:path*",
-        destination: "http://127.0.0.1:8000/:path*"
+        destination: `${apiInternalUrl}/:path*`
       }
     ];
   }

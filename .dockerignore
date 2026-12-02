@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/*.log
+backup
+medicine_catalogue_implementation
